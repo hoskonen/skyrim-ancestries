@@ -187,3 +187,7 @@
 # 2026-11-03 - 870 listed mods
 
 - Synced the Ancestries profile and updated the README for the latest SKSE, frameworks, fixes, custom patches, animals, textures, runtime replacers, UI, camping, weather, and project-status changes.
+
+# 2026-11-25 - 889 listed mods
+
+- Synced the Ancestries profile and updated the README for SKSE, fixes, custom patches, character, combat, UI, NPCs, LOD, and project-status changes.

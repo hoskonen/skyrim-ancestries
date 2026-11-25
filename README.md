@@ -25,6 +25,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Riverwood Trader Is A Mess - ELFX Shadows - Patch
 - ClefJ's Winterhold - Cooking in Inns - Patch
 - ClefJ's Winterhold - LOS2 - Patch
+- Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
+- Skills Of The Wild - Horse Speed Progression - Patch
+- Blade and Blunt - No Bow Stamina Drain - Patch
 - Mihail House Cats - Volume Slider - Patch
 - Wounds Addon - CIOTEA - Patch
 - Immersive Interactions - Animation Disabler - Patch
@@ -47,13 +50,10 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <!-- project-status:start -->
 ## Project Status
 
-### Broken
-
-- UI: Item card usually broken
-
 ### Todo
 
 - Visit all the ponds
+- Blade and Blunt and Wounds have both stamina disadvantage so stamina regen can go to negative
 
 ### Notes
 
@@ -110,7 +110,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - ShowRaceMenu - NG
 - Racemenu Enhancer NG
 - Fuz Ro D-oh - Silent Voice
-- Cached Recursive Directory Walk
 - Disk Cache Enabler
 - Dynamic Footprints
 - Wash That Blood Off 2
@@ -123,6 +122,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Alchemy Plus
 - Faster Objects
 - Responsive Grounds
+- Notification Tweaks
+- Skyrim Reversed-Z
 
 <details>
 <summary><strong>Controller Related</strong></summary>
@@ -149,7 +150,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - DoubleTap Stealing
 - Sweeping Organizes Stuff - Use Broom to Clean Mess
 - Favorite Misc Items
-- Sleep in Bed
 - You Can Sleep SKSE Remake
 - Enhanced Reanimation
 - Throwable Weapons SKSE - Throw Any Weapon
@@ -161,9 +161,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <details>
 <summary><strong>Tools</strong></summary>
 
-- AutoBlend
-- Snow Fixer
 - Typing Mode
+- Landscape Fixer
 
 </details>
 
@@ -213,7 +212,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Description Framework
 - XPMF - Extended Projected Materials Framework
 - Dynamic Armor Variants
-- Prisma UI - Next-Gen Web UI Framework
 - FLICK - Fuzz's Legally Intelligible Core Kit
 - Dylbills Papyrus Functions
 - B612 - my little asteroid of useful UI components
@@ -222,6 +220,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - AnimObject Swapper
 - Dynamic Inventory Icon Injector
 - Dynamic Wind Framework
+- Skyrim Runtime Extender
 
 <details>
 <summary><strong>Combat Frameworks</strong></summary>
@@ -306,6 +305,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Path Idle Crash Fix
 - AI Pathing Freeze Fix
 - Whiterun Basement Tiling Fix - Jorrvaskr - Dragonsreach - Honningbrew Meadery
+- Unaggressive Dragon Priests Fix
 
 <details>
 <summary><strong>First Person Fixes</strong></summary>
@@ -343,6 +343,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Immersive Interactions - Animation Disabler - Patch
 - Wounds Addon - CIOTEA - Patch
 - Mihail House Cats - Volume Slider - Patch
+- Blade and Blunt - No Bow Stamina Drain - Patch
+- Skills Of The Wild - Horse Speed Progression - Patch
+- Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
 
 ## 300 Core Meshes
 
@@ -439,6 +442,13 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - LeanWolf's Better-Shaped Weapons SE[H]
   - Comments: `Hid all the meshes which conflict with Believable Weapons`
 - Believable Weapons
+
+</details>
+
+<details>
+<summary><strong>Ingredient Meshes</strong></summary>
+
+- Chicken Butthurt Minimizer - Smaller Eggs
 
 </details>
 
@@ -703,8 +713,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Diverse and Lootable Firewood - Vanilla [BOS]
 - Diverse Garlic Braids - Single [BOS]
 - Plant Size Variety [BOS]
-- Detailed NPCs - Winter Is Coming for NPCs [SPID]
-- Cloaks and Capes - Distribution [SPID]
+- Cloak Distribution v1.0
+  - Comments: `Distributes Pelts o Plenty (20%) and Cloaks and Capes via SPID`
 ## 500 User Interface
 
 <details>
@@ -746,6 +756,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Compare Equipment NG
 - Needs Widget AIO
 - STB Widgets
+- SkyLine - Startup Progress for Skyrim
 
 </details>
 
@@ -763,7 +774,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
     - `iDAKControllerKey = 267`
 - Read Or Take
 - Use or Take SKSE
-- FavoriteWheel 0.9.0
+- FavoriteWheel
 
 </details>
 
@@ -835,6 +846,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - Nightmare Chaurus
 - Supreme Chaurus Hunters
+- Grandiose Giants
+- Grandiose Giants - Ragdoll Adjustments
 
 </details>
 
@@ -937,6 +950,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - Kabu's Argonian Fins
 - Absurdly High Resolution Argonians
+- Better Claws and Gauntlets SSE
+- Better Claws And Gauntlets - CBBE Bodyslide Conversion
 
 </details>
 
@@ -973,8 +988,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Studded Heavy Armor - Standalone
 ## 730 Clothes
 
-- Winter Is Coming - Cloaks - Craft Only
 - Cloaks and Capes - FSMP - Craft Only
+- Pelts 'o' Plenty - Fur Pelt Cloaks
+- Pelts 'o' Plenty - Fur Pelt Cloaks - Survival Fix
 ## 720 Weapons
 
 - New Armory Series - Argonian Weapons
@@ -1016,7 +1032,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
   - Comments: `Removes all block/bash entries from the precision_base.toml. Fixes bashes not connecting in first person.`
 - Precision Creatures
 - Standing Stealth
-- Dynamic combat collision
 - Blade and Blunt - A Combat Overhaul
   - Comments: `Minor Conflict currently with Faster Blocking Movements, Injuries = false`
 - Simple Dual Sheath
@@ -1024,7 +1039,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Death Drop Overhaul
 - Unpoisoned Blocking
 - Wounds
-- Wounds Addon Patch
+- Scorched - Burn Scars with NPC Reactions
+- Wounds Addon Patch 2.02
+  - Comments: `Should overwrite Scorched`
 - Common Injuries of the Everyday Adventurer - Wounds Addon
 
 <details>
@@ -1037,6 +1054,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Bows Can Break
 - Smooth Arrow Trails and Fixes
 - Arrow Limiter SSE
+- Arrow Limiter SSE - Script Fixes
 - Unequip Quiver NG
 
 </details>
@@ -1449,6 +1467,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - No More Sliding Paws - Creature Idle Animation Fixes
 - Dragon Priest Fix - Behaviour Overhaul
 - Horse Behaviour Improvements
+- Hammering Animation and Sound Fixes
 
 </details>
 
@@ -1574,6 +1593,10 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Interesting NPCs - Quest Requirement Tweaks
 - Interesting Follower Requirements for Interesting NPCs
 
+## 885 NPC Appearance Overhauls
+
+- 3DNPC Followers Reimagined - Tragedian's Interesting NPCs
+
 ## 890 Quests, Missives and Bounties
 
 - Missives
@@ -1590,6 +1613,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Why I Came to Skyrim - Origin Stories
 - Heart of the Reach
 - Quests Are In Skyrim
+- Arvels Folly
 ## 900 Weather
 
 - NAT.ENB III - Natural and Atmospheric Tamriel
@@ -1631,7 +1655,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - Crackling Fire
 - Store Entrance Doorbells
-- More Painful Death Sounds SE
 - Thunder Sounds - WiZkiD Mix -
 - A Bow's Whisper - Bow sound overhaul
   - Comments: `Wins AOS`
@@ -1658,6 +1681,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Brawl Lines Expansion and Fixes
 - Smoothing of Splices
 - Carriages and Stables Dialogue Bundle
+- Lastwords - Dying Lines Expansion - 15% Chance
 
 </details>
 
@@ -1666,6 +1690,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - DUST By Ramccoid
 - Interior and Dungeon Fog Remover
 - Rudy fix for Smoke
+- SLOPPY Spider Webs 2K
 ## 930 Environment and World Additions
 
 - Ships On The Horizon
@@ -1690,6 +1715,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - DynDOLOD Resources SE 3
 - LOD Model Library for DynDOLOD
 - DynDOLOD DLL NG
+- Witchy Wilderness - DynDOLOD LOD Fix
 
 </details>
 
@@ -1703,10 +1729,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <details>
 <summary><strong>Pre-LOD Generated Patches</strong></summary>
 
-- SnowFixer
-- Autoblend Output
-- PGPatcher Output
+- Landscape Fixer
 - TreeLODGen Output
+- PGPatcher Output
 
 </details>
 
@@ -1765,15 +1790,20 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <details>
 <summary><strong>Development</strong></summary>
 
+- Papyrus Debug Mode
+  - Comments: `Enable for Papyrus Logs`
+- sse-earned-mastery
 - GripBreaker
 - Respite
 - By The Order Of Jarl
 - Call and Deliver
 - Skyrim Arrow Overhaul Test
-- Papyrus Debug Mode
-  - Comments: `Enable for Papyrus Logs`
+- Better Placing POC01
+- Wildlife Impact
 
 </details>
 
 ## 999 Under Review
+
+- Separate Swimming Controls
 

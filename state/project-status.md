@@ -1,12 +1,9 @@
 ﻿# Skyrim Ancestries - Testing & Issues
 
-## [BROKEN]
-
-- UI: Item card usually broken
-
 ## [TODO]
 
 - Visit all the ponds
+- Blade and Blunt and Wounds have both stamina disadvantage so stamina regen can go to negative
 
 ## [NOTE]
 

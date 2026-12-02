@@ -202,3 +202,4 @@
 - Added the read-only Check README task, stop-on-error guards to the sync and output-copy scripts, and a confirmation prompt to Save Modlist Snapshot.
 - Sync now lists the README summary blocks in left-pane order and keeps dash sub-items nested in project status.
 - Added `CLAUDE.md` and corrected the DynDOLOD source path and update workflow in `AGENTS.md`.
+- Added the Preview/Apply CK Profile Sync tasks and `profile-rules/CK.txt` (disable SMP/HDT mods under Hair, since they crash the Creation Kit). First run on the CK profile succeeded.

@@ -1,0 +1,17 @@
+# Rules for the CK profile, applied by tools/sync-profile.ps1.
+#
+# The CK profile is rebuilt from the main Ancestries profile: same mod order,
+# same enabled/disabled states and same plugin order. Only the rules below
+# make it different.
+#
+# Rule formats (names are matched without case):
+#   disable-in: <main separator> / <sub-separator> | <word>, <word>
+#       Disable mods under that sub-separator whose name contains one of the
+#       words as a separate word. Leave out "| words" to disable every mod
+#       there. Leave out "/ <sub-separator>" to cover the whole main section.
+#   disable: <exact MO2 mod name>
+#       Disable one mod.
+
+# SMP/HDT hair mods crash the Creation Kit. New SMP hair mods placed under
+# the Hair separator are covered automatically.
+disable-in: 700 CHARACTER / Hair | SMP, HDT

@@ -6,6 +6,8 @@ Follow `AGENTS.md`; it is the full project guide.
 
 - Never adjust mods, load order, plugins, separators or MO2 settings. This
   repository only documents the MO2 setup in `README.md` and `docs/diary.md`.
+  The one exception is the profile sync tool (`tools/sync-profile.ps1`), which
+  the user runs deliberately; never run its Apply unless the user asks.
 - MO2 is always right. When the README differs from MO2 (missing or changed
   comments, renamed or moved sections, added or removed mods), update the
   README to match.

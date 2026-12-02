@@ -159,6 +159,16 @@ everything, commits and pushes. Run it only when I ask.
 mod (destination); the DynDOLOD and TexGen Clean tasks empty the tool's
 generated output folder (source).
 
+`tools/sync-profile.ps1` (tasks "Preview CK Profile Sync" / "Apply CK Profile
+Sync") rebuilds a sub-profile one way from the main `Ancestries` profile: same
+mod order, enabled states and plugin order, then the rules in
+`profile-rules/<Profile>.txt` (CK: disable SMP/HDT mods under
+`700 CHARACTER / Hair`). It writes only that profile's `modlist.txt`,
+`plugins.txt` and `loadorder.txt`, never the main profile. Apply refuses while
+MO2 is running, asks first, and backs up to
+`F:\Modding\Skyrim\Ancestries\profile-sync-backups\<Profile>\<timestamp>`.
+Run Apply only when I ask.
+
 Overwrite routing must use explicit approved mappings only. Unknown or ambiguous
 MO2 overwrite contents must never be moved automatically.
 

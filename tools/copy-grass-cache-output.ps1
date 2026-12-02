@@ -6,6 +6,9 @@ param(
     [string]$DestinationModPath = "F:\Modding\Skyrim\Ancestries\mods\Grass Cache Output"
 )
 
+# Any failed copy must stop before the source grass folder is removed.
+$ErrorActionPreference = "Stop"
+
 function Get-EntryCount {
     param([string]$Path)
 

@@ -191,3 +191,14 @@
 # 2026-11-25 - 889 listed mods
 
 - Synced the Ancestries profile and updated the README for SKSE, fixes, custom patches, character, combat, UI, NPCs, LOD, and project-status changes.
+
+# 2026-11-29 - 891 listed mods
+
+- Synced the Ancestries profile and updated the README for fixes, custom patches, dungeon textures and overhauls, UI, combat, LOD, and under-review changes.
+
+# 2026-12-02 - 891 listed mods
+
+- Corrected the README against the 2026-11-29 snapshot: Nordic Ruins of Skyrim SSE back in 440 Global Overhauls, MO2 sub-separator names (Ingridient Meshes, Bodyslides, Actor Related), DEV Development as its own section, and two missing comments (Use or Take SKSE, Dynamic Things Alternative).
+- Added the read-only Check README task, stop-on-error guards to the sync and output-copy scripts, and a confirmation prompt to Save Modlist Snapshot.
+- Sync now lists the README summary blocks in left-pane order and keeps dash sub-items nested in project status.
+- Added `CLAUDE.md` and corrected the DynDOLOD source path and update workflow in `AGENTS.md`.

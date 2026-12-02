@@ -6,6 +6,9 @@ param(
     [string]$DestinationPath = "F:\Modding\Skyrim\Ancestries\mods\xLODGen Terrain Output - Baseline v1"
 )
 
+# Any failed copy must stop before the source is cleaned.
+$ErrorActionPreference = "Stop"
+
 function Get-EntryCount {
     param([string]$Path)
 

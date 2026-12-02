@@ -24,20 +24,24 @@ update the appropriate documentation.
 Use information from `state/modlist.txt` when checking which mods are installed.
 
 Organize installed mods in `README.md` to mirror the actual MO2 left-pane
-section order from `state/modlist.txt`. Main separators use whole numeric IDs
-such as `800`, `850`, and `900`.
+section order from `state/modlist.txt`. The README always follows MO2: when
+they differ, update the README, never the MO2 setup.
 
-Sub-separators use hierarchical IDs such as `850.1` and belong under the main
-separator sharing the number before the decimal. Render sub-separators in
-`README.md` as collapsed `<details>` sections with a `<summary>`, underneath
-their parent main section. For example, `850 ANIMATION` with
-`850.1 Animation Tools` should render as `## 850 Animation`, then:
+Main separators have an ID prefix, such as `800 ___ MOVEMENT ___separator` or
+`DEV ___ DEVELOPMENT ___separator`. Render each as a `##` heading with its ID,
+for example `## 800 Movement` and `## DEV Development`.
+
+Sub-separators are named like `Animation Tools_separator` and belong to the
+main separator above them in the left pane. Render them in `README.md` as
+collapsed `<details>` sections with a `<summary>` using the exact MO2 name,
+underneath their parent main section:
 
 `<details>`
-`<summary><strong>850.1 Animation Tools</strong></summary>`
+`<summary><strong>Animation Tools</strong></summary>`
 
 Do not collapse main sections or turn sub-separators into independent top-level
-README sections.
+README sections. Omit sections that contain no listed mods, such as
+`950 Overwrite Mods` (only `[O]` mods) and the empty status separator.
 
 Mods between separators belong to the currently active main/sub-section
 according to `state/modlist.txt`. Preserve MO2 ordering in `README.md`.
@@ -63,8 +67,16 @@ rename them.
 - `[LODS]` DynDoLod meshes
 - `[OWLPATCH]` marks an Open World Loot compatibility or distribution patch.
   It may be placed in the MO2 mod name or Comments field.
+- Also in use, meaning not yet documented: `[SCRIPT]`, `[BOS]`, `[SPID]`,
+  `[AUDIT]`, `[KIDFLM]`, `[Meshes]`. Preserve them like the others.
+  `[Skypatcher]` and `[SkyPatcher]` both occur; keep whichever MO2 uses.
+
+In the README mod list, display names omit `[SKSE]`, `[FOMOD]`, `[O]` and
+`[OWLPATCH]`; keep other tags as they appear in MO2.
 
 Near the top of `README.md`, maintain a concise generated summary block:
+
+All three lists follow MO2 left-pane order.
 
 - `## Being Developed` lists enabled non-`[O]` mods tagged `[DEV]`.
 - `## Patches Created` lists enabled non-`[O]` mods whose MO2 Comments field
@@ -94,8 +106,9 @@ unless they are relevant.
 
 During sync, export only non-empty MO2 `comments` and `notes` fields from
 installed mod `meta.ini` files into `state/comments-notes.md`. Do not export
-Nexus descriptions or unrelated metadata. README entries may include these when
-present: treat comments as concise mod context and notes as
+Nexus descriptions or unrelated metadata. (The sync script reads enabled mods
+only.) README entries for listed mods include every exported comment and note,
+matching the current MO2 text: treat comments as concise mod context and notes as
 installation/technical reminders. Preserve uncertainty and intent from the
 original notes; do not embellish or invent details. Blank fields should produce
 no README output. Format README comment/note values as inline code.
@@ -112,6 +125,15 @@ When asked to "sync", "update" always keep README.md and Diary.md in sync, espec
 
 ## Conventions
 
+"Sync" and "update" mean the same full workflow:
+
+1. Run `tools/sync-mo2.ps1` (state files and managed README blocks).
+2. Review `git diff state/` for added, removed, enabled, disabled, moved or
+   renamed mods and separators, and changed comments/notes.
+3. Update the rest of `README.md` to match the current MO2 content.
+4. Run `tools/check-readme.ps1` (read-only) until it reports no differences.
+5. Add a concise entry under today's date in `docs/diary.md`.
+
 When syncing, update `state/modlist.txt`, `state/plugins.txt`,
 `state/loadorder.txt`, `state/comments-notes.md`, `README.md`, and
 `docs/diary.md`.
@@ -124,6 +146,18 @@ Prefer small commits representing logical changes to the mod list.
 
 ## Tools
 When I ask to sync or refresh the MO2 state, run `tools/sync-mo2.ps1`.
+
+`tools/check-readme.ps1` (VS Code task "Check README") is read-only. It
+compares `README.md` with the synchronized state: listed-mod count, missing or
+extra mods, section names and placement, left-pane order, comments/notes and
+undocumented tags.
+
+`tools/save-snapshot.ps1` lists the changes and asks before it stages
+everything, commits and pushes. Run it only when I ask.
+
+"Clean" tasks differ: the xLODGen and Grass Clean tasks empty the MO2 output
+mod (destination); the DynDOLOD and TexGen Clean tasks empty the tool's
+generated output folder (source).
 
 Overwrite routing must use explicit approved mappings only. Unknown or ambiguous
 MO2 overwrite contents must never be moved automatically.
@@ -142,7 +176,7 @@ first. Remove the source overwrite `grass` folder only after the copy succeeds.
 
 Use `tools/copy-dyndolod-output.ps1` for DynDOLOD and TexGen output copying.
 It copies the generated output into the existing baseline output MO2 mods:
-`F:\Modding\Tools\DynDOLOD\DynDOLOD\DynDOLOD_Output` to
+`F:\Modding\Tools\DynDOLOD\DynDOLOD_Output` to
 `DynDOLOD Output - Baseline v1`, and
 `F:\Modding\Tools\DynDOLOD\TexGen_Output` to `TexGen Output - Baseline v1`.
 The destination output mod must be emptied before copying so old and new

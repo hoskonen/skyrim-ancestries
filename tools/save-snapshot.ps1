@@ -28,6 +28,19 @@ $pluginCount = $profilePluginCount + $builtInPluginCount
 
 $commitMessage = "snapshot: M$activeModCount P$pluginCount - $timestamp"
 
+Write-Host "Changes to commit and push:"
+git status --short
+Write-Host ""
+Write-Host "Commit message: $commitMessage"
+Write-Host -NoNewline "Commit all of these changes and push? [y/N]: "
+$answer = [Console]::In.ReadLine()
+
+if ($answer -notmatch '^(?i:y|yes)$') {
+    Write-Host ""
+    Write-Host "Cancelled. Nothing committed or pushed."
+    exit 0
+}
+
 git add -A
 
 git commit -m $commitMessage

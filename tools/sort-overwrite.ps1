@@ -5,6 +5,9 @@ param(
     [string]$ModsPath = "F:\Modding\Skyrim\Ancestries\mods"
 )
 
+# Any failed copy must stop before the matching source file is removed.
+$ErrorActionPreference = "Stop"
+
 $mappings = @(
     @{
         Source = "SKSE\Plugins\IED"
@@ -159,7 +162,8 @@ function Copy-MappedEntry {
 
         return $true
     } catch {
-        Write-Error "Failed to route $($Entry.FullName): $($_.Exception.Message)"
+        Write-Host "ERROR"
+        Write-Host "  Failed to route $($Entry.FullName): $($_.Exception.Message)"
         return $false
     }
 }

@@ -104,6 +104,7 @@ Immersive Encounters.esp
 ClefJ Winterhold - ELFX.esp
 AVExpansion.esp
 Common Clothes and Armors.esp
+Nordic Ruins of Skyrim.esp
 Khajiit Has Tents.esp
 TerrainHelper.esp
 Fantasia Complex Parallax.esp
@@ -130,7 +131,10 @@ ContrabandConfiscation.esp
 Headhunter - Bounties Redone.esp
 C.O.I.N.esp
 TreasuryExchange.esp
-StandardLightingTemplatesUSSEP.esp
+Wounds.esp
+Stress and Fear.esp
+Scorched.esp
+Wounds-Addon.esp
 AI Overhaul - USSEP Patch.esp
 mihailwolvesofcyrodiil.esp
 Embers XD - Patch - Lanterns of Skyrim II.esp
@@ -182,7 +186,6 @@ Sanguine Symphony.esp
 Player Stagger.esp
 BladeAndBlunt.esp
 Weapon Armor Attribute Tweaks.esp
-fasterblockingmovement.esp
 BOOBIES_ImmersiveIcons.esp
 ASS_IconsAddon.esp
 PENIS_IconsAddon.esp
@@ -335,7 +338,6 @@ Campfire Dynamic Collisions.esp
 Fully Harvest Hanging Carcasses.esp
 Fully Harvest Hanging Carcasses - CC Fishing Patch.esp
 Fully Harvest Hanging Carcasses - C.O.I.N. Patch.esp
-Wounds.esp
 WoundsOverlay.esp
 Wounds Overlays Applied.esp
 Dirt and Blood - Dynamic Visuals.esp
@@ -344,7 +346,6 @@ Vanilla Eating Animation Fix.esp
 Beards.esp
 SkillsOfTheWild.esp
 AlchemyRequiresBottlesRedux-EmptyPotion-Patch.esp
-Stress and Fear.esp
 Left Hand Equipment Overhaul.esp
 AudioOverhaul-CracklingFire-Patch.esp
 curse_of_the_firmament.esp
@@ -471,7 +472,6 @@ Studded Heavy Armor.esp
 Silverthorn Weaponry - Open World Loot - Patch.esp
 Silver Hand Equipment - OWL - Patch.esp
 Mantle Of The Silver Hand - Open World Loot - Patch.esp
-No Large Recoil.esp
 Taberu Animation - Fishing Patch.esp
 Convenient Reading.esp
 Silverthorn Weapons - Rebalance - Patch.esp
@@ -497,8 +497,6 @@ Horsepower_Ragdoll.esp
 Horsepower - Lost Grimoire Horse Speed Patch.esp
 Horsepower-SkillsOfTheWildPatch.esp
 Horsepower_Ragdoll - SC Horses Patch.esp
-CH_BookCommonInjuries.esp
-Wounds Addon - CIOTEA - Patch.esp
 madEngagingCombat.esp
 CloaksAndCapes-DistributionSPID.esp
 Mihail House Cats - Volume Slider - Patch.esp
@@ -518,8 +516,9 @@ Unaggressive Dragon Priests Fix.esp
 3DNPCs_Reimagined.esp
 Arvels Folly.esp
 DovaJumpMCM.esp
-Scorched.esp
-Wounds-Addon.esp
+WildlifeImpact.esp
+Master Of One - Blade and Blunt - Mechanics Integration - Patch.esp
+Blade and Blunt - Bashing - Patch.esp
 AlternatePerspective.esp
 Alternate Perspective - Gate to Sovngarde Edition.esp
 The Book of Origins - Alternate Perspective.esp
@@ -534,11 +533,11 @@ ENB Light.esp
 Enb Light - Mysticism - Patch.esp
 Torch Mechanics Fixed - ELFX Shadows Hardcore Patch.esp
 NAT-ENB.esp
+Bashed Patch, 0.esp
 Dawnfire Reborn - Blackreach.esp
 Dawnfire Reborn - NAT3 Addon.esp
 Helios_NAT III.esp
 PG_1.esp
-Bashed Patch, 0.esp
 Synthesis.esp
 Ancestries - Conflict Resolution.esp
 DynDOLOD.esp
@@ -546,4 +545,3 @@ Occlusion.esp
 FWMF for Fantasy Paper Maps.esp
 RW2 - Patch - FWMF for Fantasy Paper Maps.esp
 Late UAEZP-FWMF-Patch.esp
-WildlifeImpact.esp

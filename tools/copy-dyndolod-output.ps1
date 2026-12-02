@@ -8,6 +8,9 @@ param(
     [string]$DestinationPath
 )
 
+# Any failed copy must be reported as FAILED instead of DONE.
+$ErrorActionPreference = "Stop"
+
 $defaults = @{
     DynDOLOD = @{
         Source = "F:\Modding\Tools\DynDOLOD\DynDOLOD_Output"

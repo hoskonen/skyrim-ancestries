@@ -1,6 +1,13 @@
+param(
+    [string]$Repo = "F:\Modding\Skyrim\ancestries-codex"
+)
+
+# Stop on any failed copy or write so stale state is never reported as synchronized.
+$ErrorActionPreference = "Stop"
+
 $mo2Profile = "F:\Modding\Skyrim\Ancestries\profiles\Ancestries"
 $mo2Mods = "F:\Modding\Skyrim\Ancestries\mods"
-$repo = "F:\Modding\Skyrim\ancestries-codex"
+$repo = $Repo
 
 Copy-Item `
     "$mo2Profile\modlist.txt" `
@@ -158,6 +165,16 @@ function Get-PlainNoteParagraphs {
     return $paragraphs
 }
 
+function Get-StatusListItem {
+    param([string]$Item)
+
+    if ($Item.StartsWith("`t")) {
+        return "  - $($Item.Substring(1))"
+    }
+
+    return "- $Item"
+}
+
 $enabledMods = @()
 
 Get-Content "$repo\state\modlist.txt" | ForEach-Object {
@@ -165,6 +182,9 @@ Get-Content "$repo\state\modlist.txt" | ForEach-Object {
         $enabledMods += $_.Substring(1)
     }
 }
+
+# modlist.txt is highest priority first; reverse to MO2 left-pane order.
+[array]::Reverse($enabledMods)
 
 $developingMods = @($enabledMods | Where-Object {
     $_ -match '\[DEV\]' -and $_ -notmatch '\[O\]'
@@ -251,7 +271,12 @@ if (Test-Path -LiteralPath $statusMetaPath) {
         }
 
         if ($currentCategory) {
-            $status[$currentCategory] += ($paragraph -replace '^-+\s*', '')
+            # A "-item" line following another entry is kept as its sub-item.
+            if ($paragraph -match '^-+\s*(.*)$' -and $status[$currentCategory].Count -gt 0) {
+                $status[$currentCategory] += "`t$($Matches[1].Trim())"
+            } else {
+                $status[$currentCategory] += ($paragraph -replace '^-+\s*', '')
+            }
         }
     }
 }
@@ -277,7 +302,7 @@ if ($hasStatus) {
         $statusOutput += ""
 
         foreach ($item in $status[$category]) {
-            $statusOutput += "- $item"
+            $statusOutput += Get-StatusListItem $item
         }
 
         $statusOutput += ""
@@ -290,7 +315,7 @@ if ($hasStatus) {
 $statusOutput | Set-Content "$repo\state\project-status.md" -Encoding UTF8
 
 $readmePath = "$repo\README.md"
-$readme = Get-Content $readmePath
+$readme = Get-Content -LiteralPath $readmePath -Encoding UTF8
 
 $overviewReadme = @(
     "<!-- mod-development:start -->",
@@ -410,7 +435,7 @@ if ($hasStatus) {
         $statusReadme += ""
 
         foreach ($item in $status[$category]) {
-            $statusReadme += "- $item"
+            $statusReadme += Get-StatusListItem $item
         }
 
         $statusReadme += ""

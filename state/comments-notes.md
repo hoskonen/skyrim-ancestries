@@ -304,6 +304,14 @@
 
 - Comments: Has Lawbringer Patch
 
+## Blade and Blunt - Bashing - Patch
+
+- Comments: [PATCH]
+
+## Master Of One - Blade and Blunt - Mechanics Integration - Patch
+
+- Comments: [PATCH]
+
 ## Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
 
 - Comments: [PATCH]
@@ -317,10 +325,6 @@
 - Comments: [PATCH]
 
 ## Mihail House Cats - Volume Slider - Patch
-
-- Comments: [PATCH]
-
-## Wounds Addon - CIOTEA - Patch
 
 - Comments: [PATCH]
 

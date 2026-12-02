@@ -25,11 +25,12 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Riverwood Trader Is A Mess - ELFX Shadows - Patch
 - ClefJ's Winterhold - Cooking in Inns - Patch
 - ClefJ's Winterhold - LOS2 - Patch
+- Blade and Blunt - Bashing - Patch
+- Master Of One - Blade and Blunt - Mechanics Integration - Patch
 - Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
 - Skills Of The Wild - Horse Speed Progression - Patch
 - Blade and Blunt - No Bow Stamina Drain - Patch
 - Mihail House Cats - Volume Slider - Patch
-- Wounds Addon - CIOTEA - Patch
 - Immersive Interactions - Animation Disabler - Patch
 - SC Horses - AI Overhaul - Patch
 - Mysticism - SC Horses - Patch
@@ -78,6 +79,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 ## 010 Cleaned Masters
 
 - Cleaned Vanilla Files
+
 ## 100 SKSE
 
 - Address Library for SKSE Plugins
@@ -118,7 +120,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Don't send me there again (dosemetha)
 - Hair Colour Sync
 - Crafting Recipe Distributor
-- Inertia - Physical Movement Response System
 - Alchemy Plus
 - Faster Objects
 - Responsive Grounds
@@ -306,6 +307,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - AI Pathing Freeze Fix
 - Whiterun Basement Tiling Fix - Jorrvaskr - Dragonsreach - Honningbrew Meadery
 - Unaggressive Dragon Priests Fix
+- CSF Global Perk Req Fix
+- True Collision Damage and True Fall Damage
 
 <details>
 <summary><strong>First Person Fixes</strong></summary>
@@ -341,11 +344,12 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Mysticism - SC Horses - Patch
 - SC Horses - AI Overhaul - Patch
 - Immersive Interactions - Animation Disabler - Patch
-- Wounds Addon - CIOTEA - Patch
 - Mihail House Cats - Volume Slider - Patch
 - Blade and Blunt - No Bow Stamina Drain - Patch
 - Skills Of The Wild - Horse Speed Progression - Patch
 - Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
+- Master Of One - Blade and Blunt - Mechanics Integration - Patch
+- Blade and Blunt - Bashing - Patch
 
 ## 300 Core Meshes
 
@@ -400,7 +404,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 ## 350 Lighting
 
 - Enhanced Volumetric Lighting and Shadows (EVLaS)
-- Standard Lighting Templates - SLT
 - Enhanced Lights and FX
 - ELFX Shadows
 - ELFX Shadows - Official Patches Hub
@@ -446,7 +449,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 </details>
 
 <details>
-<summary><strong>Ingredient Meshes</strong></summary>
+<summary><strong>Ingridient Meshes</strong></summary>
 
 - Chicken Butthurt Minimizer - Smaller Eggs
 
@@ -473,6 +476,13 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - ERM - Complex Material Textures Collection - Textures
 - Vanaheimr Mountains - MM - Complex Material
 - Rudy HQ - Standing Stones SE
+
+</details>
+
+<details>
+<summary><strong>Dungeons and Caves</strong></summary>
+
+- Skyking Imperial Forts and Dungeons
 
 </details>
 
@@ -632,6 +642,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Khajiit Has Tents
   - Comments: `Has patches fomod on the page`
 - Animated Ships
+- Nordic Ruins of Skyrim SSE
+
 ## 450 Town Overhauls
 
 <details>
@@ -722,8 +734,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - SkyUI
 - SkyHUD
-- Favorite Things - Extended Favorites Menu for SkyUI
-- Favorites Menu Effects Description
 - Infinity UI
 - ImGui Icons
 - Character Menu SE
@@ -774,6 +784,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
     - `iDAKControllerKey = 267`
 - Read Or Take
 - Use or Take SKSE
+  - Comments: `Eating herbs disabled to remove Eat from mead barrels`
 - FavoriteWheel
 
 </details>
@@ -928,7 +939,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 </details>
 
 <details>
-<summary><strong>Outfits</strong></summary>
+<summary><strong>Bodyslides</strong></summary>
 
 - CBBE AE-CC Outfits
 - Iron Armors and Weapons Retexture SE - Bodyslides
@@ -1020,7 +1031,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 ## 800 Movement
 
 - True Directional Movement
-- Faster Blocking Movement
 - SkyParkour v3 - Procedural Parkour and Climbing Framework (SPPF)
 - Better Jumping SE
 - StepUpOnto SKSE
@@ -1042,7 +1052,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Scorched - Burn Scars with NPC Reactions
 - Wounds Addon Patch 2.02
   - Comments: `Should overwrite Scorched`
-- Common Injuries of the Everyday Adventurer - Wounds Addon
+- Wounds Addon 2.02 - Alduin's Bane Merge [SCRIPT]
 
 <details>
 <summary><strong>Archery</strong></summary>
@@ -1050,12 +1060,12 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Broken Feathers (Full Skyrim Arrow Pack)
 - Ricochet - Arrow Physics Framework
 - Ricochet - Arrow Physics Framework MCM
-- NPCs Learn to Aim (Skill-Based Aiming)
 - Bows Can Break
 - Smooth Arrow Trails and Fixes
 - Arrow Limiter SSE
 - Arrow Limiter SSE - Script Fixes
 - Unequip Quiver NG
+- NPCs Learn to Aim (Skill-Based Aiming) 2.0.0
 
 </details>
 
@@ -1098,7 +1108,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Maxsu Block Overhaul
 - Dynamic Block Hit
 - Shield debuff
-- No Large Recoil
 
 </details>
 
@@ -1366,6 +1375,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <summary><strong>Immersive Mechanics</strong></summary>
 
 - Dynamic Things Alternative - Base Object Swapper
+  - Comments: `Mead Barrel swap is disabled, since Interior Diversity does mead barrel swaps`
 - Helmet Toggle 2
 - Take a Nap - Sleep on Chairs
 - Sleeping In Bed - Take A Nap - Furniture Pose Fix
@@ -1662,7 +1672,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 </details>
 
 <details>
-<summary><strong>Animal Related</strong></summary>
+<summary><strong>Actor Related</strong></summary>
 
 - Spiders Don't Breathe
 - Quieter Skeever Breathing
@@ -1691,6 +1701,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Interior and Dungeon Fog Remover
 - Rudy fix for Smoke
 - SLOPPY Spider Webs 2K
+- OIL by Ramccoid 2K
 ## 930 Environment and World Additions
 
 - Ships On The Horizon
@@ -1705,6 +1716,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Vel'dun UI
 - Vel'dun UI Patches
 - Vel'dun UI Overhauls
+- Vel'dun - Favorite Wheel Theme
 - Vel'dun UI Settings - Tweak your settings here
   - Comments: `This is so that Norden updates won't wipe your preferred settings, global fontfconfig, Equipment Durability SkyUI`
 ## 970 LODs
@@ -1787,8 +1799,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
   - Comments: `Scripts Carefully Reworked Optimized and Tactfully Enhanced (SCROTE) - Low Risk Scripts seperated`
 - Keyword Patch Collection
 
-<details>
-<summary><strong>Development</strong></summary>
+## DEV Development
 
 - Papyrus Debug Mode
   - Comments: `Enable for Papyrus Logs`
@@ -1800,10 +1811,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Skyrim Arrow Overhaul Test
 - Better Placing POC01
 - Wildlife Impact
-
-</details>
+- BashProofPowerAttacks
 
 ## 999 Under Review
 
-- Separate Swimming Controls
+- Faster Shadows
 

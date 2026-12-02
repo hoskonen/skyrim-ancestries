@@ -1,0 +1,15 @@
+# Claude instructions
+
+Follow `AGENTS.md`; it is the full project guide.
+
+## Documentation only
+
+- Never adjust mods, load order, plugins, separators or MO2 settings. This
+  repository only documents the MO2 setup in `README.md` and `docs/diary.md`.
+- MO2 is always right. When the README differs from MO2 (missing or changed
+  comments, renamed or moved sections, added or removed mods), update the
+  README to match.
+- "Update" means the same as "sync": run `tools/sync-mo2.ps1`, reconcile the
+  README, confirm with `tools/check-readme.ps1`, and add a dated diary entry
+  (see the Conventions section of `AGENTS.md`).
+- Do not commit or push unless asked.

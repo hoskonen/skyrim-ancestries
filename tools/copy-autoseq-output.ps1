@@ -5,6 +5,9 @@ param(
     [string]$DestinationModPath = "F:\Modding\Skyrim\Ancestries\mods\AutoSeq [O]"
 )
 
+# A failed move must trigger the rollback instead of deleting the old Seq backup.
+$ErrorActionPreference = "Stop"
+
 $archiveName = "AutoSEQ Output.zip"
 $sourceArchive = Join-Path $SourceModPath $archiveName
 $destinationArchive = Join-Path $DestinationModPath $archiveName

@@ -2,3 +2,4 @@
 *.txt text eol=lf
 *.ps1 text eol=crlf
 *.json text eol=lf
+__pycache__/

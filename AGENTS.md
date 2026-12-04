@@ -147,6 +147,11 @@ Prefer small commits representing logical changes to the mod list.
 ## Tools
 When I ask to sync or refresh the MO2 state, run `tools/sync-mo2.ps1`.
 
+`tools/esp/esp.py` (Python, read-only) answers plugin questions against the
+live load order: which plugins touch a record and what each changed (`who`),
+a record's subrecords (`dump`), EditorID search (`find`) and plugin details
+(`info`). See `tools/esp/README.md`.
+
 `tools/check-readme.ps1` (VS Code task "Check README") is read-only. It
 compares `README.md` with the synchronized state: listed-mod count, missing or
 extra mods, section names and placement, left-pane order, comments/notes and

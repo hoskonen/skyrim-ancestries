@@ -12,7 +12,10 @@ Follow `AGENTS.md`; it is the full project guide.
   read-only and may be run freely to answer questions about the load order.
   Prefer them over writing new one-off parsers; extend them instead. Their
   caches and any scratch output go in `F:\ClaudeTemp`, never on C: or in the
-  MO2 mods folder.
+  MO2 mods folder. A hook (`tools/hooks`) enforces this; if it blocks
+  something, do not work around it, ask the user.
+- For record conflicts ("who changes X", odd in-game behaviour from an
+  override), follow the `investigate-record` skill.
 - MO2 is always right. When the README differs from MO2 (missing or changed
   comments, renamed or moved sections, added or removed mods), update the
   README to match.

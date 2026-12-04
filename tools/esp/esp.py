@@ -119,6 +119,14 @@ def cmd_who(ix, args):
                 c0, a0, r0, f0 = compare(ix, vers[0], subs[0], v, subs[i])
                 if not (c0 or a0 or r0 or f0):
                     row["note"] = "identical to origin (ITM)"
+                if i < len(vers) - 1 and (c or a or r):
+                    # which of this plugin's own changes the winner does not carry
+                    gw, gi = _grouped(subs[-1]), _grouped(subs[i])
+                    lost = [s for s in c + a + r
+                            if len(gw.get(s, [])) != len(gi.get(s, [])) or not all(
+                                _same(ix, s, x, v["plugin"], y, vers[-1]["plugin"]) for x, y in zip(gi[s], gw[s]))]
+                    if lost:
+                        row["lost"] = lost
             rows.append(row)
         w = vers[-1] if vers else None
         results.append(dict(record=ix.label(key), load_order_id=ix.loid(key),
@@ -140,6 +148,8 @@ def cmd_who(ix, args):
                 detail.append("removed " + " ".join(v["removed"]))
             if v.get("flag_change"):
                 detail.append("flags " + v["flag_change"])
+            if v.get("lost"):
+                detail.append("LOST in winner: " + " ".join(v["lost"]))
             if v.get("note"):
                 detail.append(v["note"])
             lines.append(f"  {mark} {v['plugin']:<{width}}  {'; '.join(detail)}")

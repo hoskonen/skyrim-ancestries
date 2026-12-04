@@ -23,7 +23,8 @@ A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
 
 - `who` lists every plugin with a copy of the record in load order, marks the
   winner, and says which subrecords each one changed compared with the copy
-  before it. Copies identical to the original are marked ITM. For CELL and
+  before it. `LOST in winner` lists a plugin's own changes that the winning
+  copy does not carry. Copies identical to the original are marked ITM. For CELL and
   WRLD records that is normal: a plugin carries them so it can hold its refs.
 - `dump` prints the subrecords of the winning copy (or `-p` a given plugin's).
   4-byte values and arrays that point at existing records are shown with their

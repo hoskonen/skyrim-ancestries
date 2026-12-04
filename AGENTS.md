@@ -150,7 +150,13 @@ When I ask to sync or refresh the MO2 state, run `tools/sync-mo2.ps1`.
 `tools/esp/esp.py` (Python, read-only) answers plugin questions against the
 live load order: which plugins touch a record and what each changed (`who`),
 a record's subrecords (`dump`), EditorID search (`find`) and plugin details
-(`info`). See `tools/esp/README.md`.
+(`info`). See `tools/esp/README.md`. The `investigate-record` skill
+(`.claude/skills/`) is the step-by-step workflow built on it.
+
+`tools/hooks/guard_paths.py` is a Claude Code hook, registered in the user's
+Claude settings, that blocks writes into the MO2 mods folder and main profile
+and asks before writes on C:. See `tools/hooks/README.md`; run its test after
+changing it.
 
 `tools/check-readme.ps1` (VS Code task "Check README") is read-only. It
 compares `README.md` with the synchronized state: listed-mod count, missing or

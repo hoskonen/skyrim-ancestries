@@ -153,6 +153,12 @@ a record's subrecords (`dump`), EditorID search (`find`) and plugin details
 (`info`). See `tools/esp/README.md`. The `investigate-record` skill
 (`.claude/skills/`) is the step-by-step workflow built on it.
 
+`tools/logs/logs.py` (Python, read-only) summarises the game's logs: the last
+session (`recent`), Crash Logger crash logs (`crash`), Papyrus errors grouped
+by script (`papyrus`) and the SKSE loader and plugin logs (`skse`). DLLs and
+FormIDs it finds are matched to MO2 mods and records through `tools/esp`. See
+`tools/logs/README.md`. The `diagnose-crash` skill is the workflow built on it.
+
 `tools/hooks/guard_paths.py` is a Claude Code hook, registered in the user's
 Claude settings, that blocks writes into the MO2 mods folder and main profile
 and asks before writes on C:. See `tools/hooks/README.md`; run its test after

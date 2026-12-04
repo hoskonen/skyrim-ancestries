@@ -203,3 +203,9 @@
 - Sync now lists the README summary blocks in left-pane order and keeps dash sub-items nested in project status.
 - Added `CLAUDE.md` and corrected the DynDOLOD source path and update workflow in `AGENTS.md`.
 - Added the Preview/Apply CK Profile Sync tasks and `profile-rules/CK.txt` (disable SMP/HDT mods under Hair, since they crash the Creation Kit). First run on the CK profile succeeded.
+
+# 2026-12-04
+
+- Added `tools/esp`, read-only plugin queries against the live load order, and the `investigate-record` skill.
+- Added the `tools/hooks` path guard: it blocks writes into the MO2 mods folder and the main profile.
+- Added `tools/logs`, read-only summaries of the crash, Papyrus and SKSE logs, and the `diagnose-crash` skill.

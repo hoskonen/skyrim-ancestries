@@ -106,6 +106,24 @@
 
 - Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">DAK and Take a Peek integration for Simply Knock. Uses Papyrus Extender instead of the original Simply Knock DLL. Intentionally overwrites scripts from Immersive Interactions and First Person Interactions for keyholder compatibility. Keep below both mods in MO2's left pane.</p></body></html>"
 
+## Fish Anywhere With Water [SKSE]
+
+- Comments: Load before Immersive Fishing
+
+- Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'monospace'; color:#ffc600; background-color:rgba(255,255,255,0.098039);\">Its loose ccbgssse001_fishingactscript overrides Streamlined Fishing's (BSA). Immersive Fishing replaces its FishAnywhereAliasScript.</span></p></body></html>"
+
+## Immersive Fishing [FOMOD]
+
+- Comments: Load after Simple Fishing Overhaul and Fish Anywhere
+
+- Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'monospace'; color:#ffc600; background-color:rgba(255,255,255,0.098039);\">Its ccbgssse001_fishingsystemscript must win over Simple Fishing Overhaul's: it builds on SFO and reads SFO's globals. Its FishAnywhereAliasScript must win over Fish Anywhere's: it's the same script with Fishing Extension Framework support added.</span></p></body></html>"
+
+## Simple Fishing Overhaul - Animations and Improved Quest Dialogue
+
+- Comments: Load before Immersive Fishing
+
+- Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-family:'monospace'; color:#ffc600; background-color:rgba(255,255,255,0.098039);\">Keep the ESP enabled: Immersive Fishing's script and OAR animations use its globals. Its fishing system script is meant to be overridden by Immersive Fishing.</span></p></body></html>"
+
 ## Contraband Confiscation
 
 - Comments: Added Lockpicks to the Contraband FLM list
@@ -224,13 +242,13 @@
 
 - Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">iDAKModifierKey = 209</p>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">iDAKControllerKey = 267</p></body></html>"
 
+## Player Name Randomizer - Show in UI Vanilla - Race Condition Fix
+
+- Comments: [PATCH]
+
 ## Extended Tween Menu
 
 - Comments: "No Norden support yet, has to override it"
-
-## Cloak Distribution v1.0
-
-- Comments: Distributes Pelts o Plenty (20%) and Cloaks and Capes via SPID
 
 ## Interior Diversity [BOS]
 
@@ -304,7 +322,27 @@
 
 - Comments: Has Lawbringer Patch
 
-## Blade and Blunt - Bashing - Patch
+## Elemental Weathers LITE - Fixes - Patch
+
+- Comments: [PATCH]
+
+## Blanket Scarf Fixes v1.0
+
+- Comments: [PATCH]
+
+## ARBR - Potion Mixer Bottle Return
+
+- Comments: [PATCH]
+
+## Whiterun Watchtower Navmesh Fix
+
+- Comments: [PATCH]
+
+## Whiterun Watchtower Doesn't Start Broken - Sandbox and Fixes - Patch
+
+- Comments: [PATCH]
+
+## Ryn's Bleakfalls Tower - Beneath The Bleakfalls Tower - Patch
 
 - Comments: [PATCH]
 

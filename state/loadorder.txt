@@ -100,6 +100,7 @@ HappyLittleTrees.esp
 Skyrim Bridges.esp
 Parallax TXST Fixes.esp
 Embers XD.esp
+Roastlawyer's Restored Whiterun Defences.esp
 Immersive Encounters.esp
 ClefJ Winterhold - ELFX.esp
 AVExpansion.esp
@@ -108,6 +109,7 @@ Nordic Ruins of Skyrim.esp
 Khajiit Has Tents.esp
 TerrainHelper.esp
 Fantasia Complex Parallax.esp
+Imperial Castles of Skyrim.esp
 Skyrim Tranquil Ponds.esp
 fallentreebridgesSSE.esp
 Andrealphus Jobs Overhaul - MASTER.esp
@@ -117,11 +119,14 @@ TS_SilverHand_Lore_Overhaul.esp
 LoS II - ELFX patch.esp
 Frostfall.esp
 SC_HorseReplacer.esp
+Riverwood Falls Lite.esp
 Equestrian - An SC Horses Overhaul.esp
 SC ClefJ Winterhold - AI Overhaul.esp
 Dragon Wall Wisdom.esp
 Landscape and Water Fixes - Patch - Farming.esp
 AP - Missile Additional Starts.esp
+Ryn's Bleakfalls Tower.esp
+Environs - Whiterun Watchtower.esp
 mihailhousecat.esp
 SunHelmSurvival.esp
 SkyrimReputation_SSE.esp
@@ -206,14 +211,19 @@ RaceMenuMorphsCBBE.esp
 Maevan2EyeBrows.esp
 Maevan2 Eye Brows for High Poly Head.esp
 ClefJ's Winterhold-LOS2-Patch.esp
+Khajiit Caravan Mules.esp
 SVMiscMCMMerged.esp
 Defeat the Dragon Cult.esp
 LoS II - SMIM patch.esp
 Missives - Solstheim.esp
 Slays-Many-Beasts Quest Mod.esp
+Restored WR Defences - Landscape Fixes for Grass Mods Patch.esp
+Restored WR Defences - LOSII Patch.esp
+Restored WR Defences - LFfGM and SLaWF Combo Patch.esp
 Mostly Treeless Tundra - Happy Little Trees patch.esp
 Open World Loot - RFM Patch.esp
 LoS II - Skyrim Bridges patch.esp
+Whiterun Watchtower Doesn't Start Broken - Sandbox and Fixes - Patch.esp
 LoS II - USSEP patch.esp
 AI Overhaul - Fishing Addon.esp
 FishermenFish.esp
@@ -226,11 +236,16 @@ PriestlyDuties.esp
 Opening Scene Horse Stagger.esp
 AlternatePerspective-OSHS-Patch.esp
 Ships on the Horizon.esp
+Beneath The Bleak Falls Tower.esp
 ClefJsWinterhold-Missives-Patch.esp
 ByTheOrderOfTheJarl.esp
+Ryn's Bleakfalls Tower - Beneath The Bleakfalls Tower - Patch.esp
+Whiterun Watchtower Navmesh Fix.esp
 CoMAP - KhajiitCaravans.esp
 Ivy - Whiterun Exterior Addon.esp
 Skyrim Arrow Overhaul Test.esp
+Whiterun Watchtower Doesnt Start Broken - Siberpunks Cut.esp
+Restored WR Defences_AddOn - Balcony Quick Ramp.esp
 TheEyesOfBeauty.esp
 Locks Are Just Locked.esp
 The Book of Origins.esp
@@ -326,6 +341,7 @@ Parallax TXST Fixes - Embers XD.esp
 Parallax TXST Fixes - Lanterns Of Skyrim II.esp
 Undying.esp
 Cloaks&Capes.esp
+NB-FurHoods.esp
 WetandCold.esp
 DynamicLoweredHoods.esp
 DynamicLoweredHoods_WetAndCold.esp
@@ -493,15 +509,14 @@ Mysticism - SC Horses - Patch.esp
 SC Horses - AI Overhaul - Patch.esp
 Horsepower.esp
 Horsepower_Fall_Damage.esp
-Horsepower_Ragdoll.esp
 Horsepower - Lost Grimoire Horse Speed Patch.esp
 Horsepower-SkillsOfTheWildPatch.esp
-Horsepower_Ragdoll - SC Horses Patch.esp
 madEngagingCombat.esp
-CloaksAndCapes-DistributionSPID.esp
 Mihail House Cats - Volume Slider - Patch.esp
 ToosTruus Choice for RASS - Glowing Shader Fix.esp
 ToosTruus Choice for RASS - WetandCold Patch.esp
+Usable Skyrim Bandages.esp
+1nivWICCloaksCRAFT.esp
 Pelt Cloaks.esp
 earnedmastery.esp
 earnedmastery-observation.esp
@@ -509,7 +524,6 @@ Better Claws And Gauntlets.esp
 Better Claws and Gauntlets - USSEP - Patch.esp
 Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch.esp
 Lastwords.esp
-CloaksAndCapes-Pelts-Pilot.esp
 Blade and Blunt - No Bow Stamina Drain - Patch.esp
 Skills Of The Wild - Horse Speed Progression - Patch.esp
 Unaggressive Dragon Priests Fix.esp
@@ -518,10 +532,27 @@ Arvels Folly.esp
 DovaJumpMCM.esp
 WildlifeImpact.esp
 Master Of One - Blade and Blunt - Mechanics Integration - Patch.esp
-Blade and Blunt - Bashing - Patch.esp
+BashProofPowerAttacks - Blade and Blunt.esp
+BashProofPowerAttacks - Blade and Blunt Bash Tuning.esp
+Potion Mixer SE.esp
+PotionMixer-No-AlchemyXP-Patch.esp
+ARBR Empty Potion Limiter.esp
+ARBR - Potion Mixer Bottle Return.esp
+Armor Affects Casting.esp
+FaceMasksOfSkyrim.esp
+BlanketScarf.esp
+CloakDistribution.esp
+Blanket Scarf Fixes.esp
+AccessoryDistribution.esp
+Fish Anywhere.esp
+Simple Fishing Overhaul.esp
+StreamlinedFishing.esp
+Elemental Weathers LITE - Fixes - Patch.esp
+Khajiit Caravan Mules - Equestrian LHBH Fix.esp
 AlternatePerspective.esp
 Alternate Perspective - Gate to Sovngarde Edition.esp
 The Book of Origins - Alternate Perspective.esp
+Imperial Castles of Skyrim - Alternate Perspective patch.esp
 ELFX - Hardcore.esp
 RotolsMoreIcons.esp
 Scarcity SE - Less Loot Mod.esp
@@ -533,11 +564,11 @@ ENB Light.esp
 Enb Light - Mysticism - Patch.esp
 Torch Mechanics Fixed - ELFX Shadows Hardcore Patch.esp
 NAT-ENB.esp
-Bashed Patch, 0.esp
 Dawnfire Reborn - Blackreach.esp
 Dawnfire Reborn - NAT3 Addon.esp
 Helios_NAT III.esp
 PG_1.esp
+Bashed Patch, 0.esp
 Synthesis.esp
 Ancestries - Conflict Resolution.esp
 DynDOLOD.esp

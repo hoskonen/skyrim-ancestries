@@ -7,44 +7,50 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <!-- mod-development:start -->
 ## Being Developed
 
-- Riches Of Repute [Skypatcher] [DEV]
-- Remedies Of Repute [SkyPatcher] [DEV]: `Removes cure disease from general merchants`
-- Goods of Ill Repute [SkyPatcher] [DEV]: `Removes lockpicks from normal merchants, removes skooma and moonsugar from normal merchants`
 - Rare Spell Tomes [SkyPatcher] [DEV]: `Makes spell tomes more rare`
+- Goods of Ill Repute [SkyPatcher] [DEV]: `Removes lockpicks from normal merchants, removes skooma and moonsugar from normal merchants`
+- Remedies Of Repute [SkyPatcher] [DEV]: `Removes cure disease from general merchants`
+- Riches Of Repute [Skypatcher] [DEV]
 
 ## Patches Created
 
-- Audio Overhaul - Crackling Fire - Patch
-- Open World Loot - ARBR - Patch
-- Poisonous Bear Traps - Improved Traps - Patch
-- Immersive World Encounters - USSEP - Patch
-- Alchemy Requires Bottles Redux - Empty Potion - Patch
-- Alternate Perspective - OSHS - Patch
-- Silverthorn Weaponry - Rebalance - Patch
-- Happy Little Trees - Campfire Patch
-- Riverwood Trader Is A Mess - ELFX Shadows - Patch
-- ClefJ's Winterhold - Cooking in Inns - Patch
-- ClefJ's Winterhold - LOS2 - Patch
-- Blade and Blunt - Bashing - Patch
-- Master Of One - Blade and Blunt - Mechanics Integration - Patch
-- Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
-- Skills Of The Wild - Horse Speed Progression - Patch
-- Blade and Blunt - No Bow Stamina Drain - Patch
-- Mihail House Cats - Volume Slider - Patch
-- Immersive Interactions - Animation Disabler - Patch
-- SC Horses - AI Overhaul - Patch
-- Mysticism - SC Horses - Patch
-- Post Effect Shader - Patch
 - Enb Light - Mysticism - Patch
+- Post Effect Shader - Patch
+- Mysticism - SC Horses - Patch
+- SC Horses - AI Overhaul - Patch
+- Immersive Interactions - Animation Disabler - Patch
+- Mihail House Cats - Volume Slider - Patch
+- Blade and Blunt - No Bow Stamina Drain - Patch
+- Skills Of The Wild - Horse Speed Progression - Patch
+- Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
+- Master Of One - Blade and Blunt - Mechanics Integration - Patch
+- Ryn's Bleakfalls Tower - Beneath The Bleakfalls Tower - Patch
+- Whiterun Watchtower Doesn't Start Broken - Sandbox and Fixes - Patch
+- Whiterun Watchtower Navmesh Fix
+- ARBR - Potion Mixer Bottle Return
+- Blanket Scarf Fixes v1.0
+- Elemental Weathers LITE - Fixes - Patch
+- ClefJ's Winterhold - LOS2 - Patch
+- ClefJ's Winterhold - Cooking in Inns - Patch
+- Riverwood Trader Is A Mess - ELFX Shadows - Patch
+- Happy Little Trees - Campfire Patch
+- Player Name Randomizer - Show in UI Vanilla - Race Condition Fix
+- Silverthorn Weaponry - Rebalance - Patch
+- Alternate Perspective - OSHS - Patch
+- Alchemy Requires Bottles Redux - Empty Potion - Patch
+- Immersive World Encounters - USSEP - Patch
+- Poisonous Bear Traps - Improved Traps - Patch
+- Open World Loot - ARBR - Patch
+- Audio Overhaul - Crackling Fire - Patch
 
 ## Open World Loot Patches
 
-- Open World Loot - Silver Hand Equipment - Patch
-  - `Overhauls Silver Hand equipment distribution using Open World Loot leveled lists. Replaces generic bandit outfits with faction-specific armor for melee fighters, archers, ambush variants, and corpses. Introduces Studded Heavy Armor for archers and level-gated Silver Armor variants for melee fighters at level 25+, while preserving OWL's equipment progression and existing NPC behavior.`
-- Open World Loot - Mantle OF The Silver Hand - Patch
-  - `Integrates werewolf trophy mantles into Silver Hand equipment distribution. Adds randomized mantle and helmet selection for regular hunters and archers, while providing bosses with a guaranteed mantle. Preserves the underlying OWL-based armor distribution and integrates the custom Silverthorn boss weapon progression.`
 - Open World Loot - Silverthorn Weaponry - Patch
   - `Integrates Silverthorn and Steelthorn weapons into Open World Loot's leveled-list system. Distributes Steelthorn weapons through appropriate OWL weapon lists while reserving Silverthorn weapons for Silver Hand encounters. Adds level-gated boss weapon progression with dedicated one-handed, two-handed, and heavy shield selections, allowing higher-level Silver Hand bosses to receive coordinated weapon-and-shield equipment.`
+- Open World Loot - Mantle OF The Silver Hand - Patch
+  - `Integrates werewolf trophy mantles into Silver Hand equipment distribution. Adds randomized mantle and helmet selection for regular hunters and archers, while providing bosses with a guaranteed mantle. Preserves the underlying OWL-based armor distribution and integrates the custom Silverthorn boss weapon progression.`
+- Open World Loot - Silver Hand Equipment - Patch
+  - `Overhauls Silver Hand equipment distribution using Open World Loot leveled lists. Replaces generic bandit outfits with faction-specific armor for melee fighters, archers, ambush variants, and corpses. Introduces Studded Heavy Armor for archers and level-gated Silver Armor variants for melee fighters at level 25+, while preserving OWL's equipment progression and existing NPC behavior.`
 
 <!-- mod-development:end -->
 
@@ -59,12 +65,12 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 ### Notes
 
 - Who could use silver weapons:
-- Erikur
-- Jarl personal guards.
-- Merceneries on their way to clear out a Hagraven coven, necromancer den, or vampire nest.
-- At least one Alik'r warrior in each group.
-- College of Winterhold conjurers.
-- The Vigilants, which you probably knew but forgot to mention.
+  - Erikur
+  - Jarl personal guards.
+  - Merceneries on their way to clear out a Hagraven coven, necromancer den, or vampire nest.
+  - At least one Alik'r warrior in each group.
+  - College of Winterhold conjurers.
+  - The Vigilants, which you probably knew but forgot to mention.
 
 <!-- project-status:end -->
 
@@ -173,7 +179,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - ConsolePlusPlus
 - Crash Logger SSE AE VR - PDB support
 - SSEEdit Linker
-- Quick Commands
 - Console Commands Extender AE
 - ClickLight - Highlight Objects Clicked in Console
 ## 110 Frameworks
@@ -200,7 +205,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Object Categorization Framework
 - Constructible Object Custom Keyword System
 - Constructible Object Custom Keyword System NG
-- Input Manager
 - SkyPrompt
 - NPCs Names Distributor
 - Automatic Renamer
@@ -349,7 +353,13 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Skills Of The Wild - Horse Speed Progression - Patch
 - Weapon Armor Attribute Tweaks - Better Claws and Gauntlets - Patch
 - Master Of One - Blade and Blunt - Mechanics Integration - Patch
-- Blade and Blunt - Bashing - Patch
+- Ryn's Bleakfalls Tower - Beneath The Bleakfalls Tower - Patch
+- Whiterun Watchtower Doesn't Start Broken - Sandbox and Fixes - Patch
+- Whiterun Watchtower Navmesh Fix
+- ARBR - Potion Mixer Bottle Return
+- Blanket Scarf Fixes v1.0
+- Elemental Weathers LITE - Fixes - Patch
+- Khajiit Caravan Mules - Equestrian LHBH - Patch
 
 ## 300 Core Meshes
 
@@ -397,7 +407,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - HorsePower - Modernized Horse Riding
 - Horsepower - Lost Grimoire Horse Speed - Patch
 - Horsepower - Skills of the Wild - Horse Speed Patch
-- Horsepower - SC Horses Skeleton - Patch
+- Immersive Khajiit Caravan Mules
 
 </details>
 
@@ -643,6 +653,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
   - Comments: `Has patches fomod on the page`
 - Animated Ships
 - Nordic Ruins of Skyrim SSE
+- Imperial Castles of Skyrim - Fort Battlements v2
 
 ## 450 Town Overhauls
 
@@ -668,6 +679,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Skybound Underhang Camp
   - Comments: `Add Lawbringer Patch later`
 - Ryn's Bleak Falls Barrow
+- Ryn's Bleak Falls Tower
+- Riverwood Falls Lite
 
 </details>
 
@@ -676,6 +689,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - Whiterun Watchtower Doesn't Start Broken
 - Whiterun Exterior Small Bridge Addon
+- Environs - Whiterun Watchtower Doesn't Stay Broken
+- Whiterun Watchtower Doesn't Start Broken - Siberpunk's Cut
+- Roastlawyer's Restored Whiterun Defences
 
 </details>
 
@@ -725,8 +741,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Diverse and Lootable Firewood - Vanilla [BOS]
 - Diverse Garlic Braids - Single [BOS]
 - Plant Size Variety [BOS]
-- Cloak Distribution v1.0
-  - Comments: `Distributes Pelts o Plenty (20%) and Cloaks and Capes via SPID`
+- Cloak Distribution v2.1
+- Accessory Distribution 1.2
 ## 500 User Interface
 
 <details>
@@ -767,6 +783,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Needs Widget AIO
 - STB Widgets
 - SkyLine - Startup Progress for Skyrim
+- Player Name Randomizer - Show in UI Vanilla - Race Condition Fix
 
 </details>
 
@@ -999,9 +1016,23 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Studded Heavy Armor - Standalone
 ## 730 Clothes
 
+- Face Masks of Skyrim
+- Face Masks of Skyrim HD De-Saturated
+- Face Masks of Skyrim - Crafting Only
+- Usable Skyrim Bandages
+
+<details>
+<summary><strong>Cloaks</strong></summary>
+
+- Winter Is Coming - Cloaks - Craft Only
 - Cloaks and Capes - FSMP - Craft Only
 - Pelts 'o' Plenty - Fur Pelt Cloaks
 - Pelts 'o' Plenty - Fur Pelt Cloaks - Survival Fix
+- Blanket Scarf Earth Tones Edition
+- Northborn Fur Hoods
+
+</details>
+
 ## 720 Weapons
 
 - New Armory Series - Argonian Weapons
@@ -1065,7 +1096,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Arrow Limiter SSE
 - Arrow Limiter SSE - Script Fixes
 - Unequip Quiver NG
-- NPCs Learn to Aim (Skill-Based Aiming) 2.0.0
+- NPCs Learn to Aim (Skill-Based Aiming)
 
 </details>
 
@@ -1092,7 +1123,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - Enemy Friendly Fire
 - Simple Offence Suppression
-- Left Hand Cast and Attack
 
 </details>
 
@@ -1135,6 +1165,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Elemental Weathers LITE
 - Lost Grimoire SSE
 - Lost Grimoire SSE - Patch - CC Staves
+- Armor Affects Casting
 ## 830 Economy
 
 - SV Mods Menu SE - Crimes Spells and Followers
@@ -1280,9 +1311,13 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Hammer and Whetstone - Portable Tempering
 - Alchemy Requires Bottles Redux
 - Addons for Alchemy Requires Bottles Redux - Venom Requires Empty Bottles
+- Venom Requires Empty Bottles - Script Fixes
 - Alchemy Requires Bottles Redux - Empty Potion - Patch
 - Alchemy Requires Bottles - Empty Potions at the Alchemy Lab
+- ARBR Empty Potion Limiter
 - Alchemical Appraisal Services
+- Potion Mixer
+- Potion Mixer - No XP - Patch
 
 </details>
 
@@ -1401,6 +1436,23 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 </details>
 
+<details>
+<summary><strong>Fishing</strong></summary>
+
+- Simple Fishing Overhaul - Animations and Improved Quest Dialogue
+  - Comments: `Load before Immersive Fishing`
+  - Notes: `Keep the ESP enabled: Immersive Fishing's script and OAR animations use its globals. Its fishing system script is meant to be overridden by Immersive Fishing.`
+- Immersive Fishing
+  - Comments: `Load after Simple Fishing Overhaul and Fish Anywhere`
+  - Notes: `Its ccbgssse001_fishingsystemscript must win over Simple Fishing Overhaul's: it builds on SFO and reads SFO's globals. Its FishAnywhereAliasScript must win over Fish Anywhere's: it's the same script with Fishing Extension Framework support added.`
+- Fish Anywhere With Water
+  - Comments: `Load before Immersive Fishing`
+  - Notes: `Its loose ccbgssse001_fishingactscript overrides Streamlined Fishing's (BSA). Immersive Fishing replaces its FishAnywhereAliasScript.`
+- Streamlined Fishing
+- Streamlined Fishing - Fish Anywhere - Merge Script
+
+</details>
+
 ## 860 Animation
 
 - Pristine Vanilla Movement
@@ -1424,6 +1476,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Medieval Potions - UAPNG Patch
 - Look Around - Searching Animations For NPCs
 - Arm Movement Animations (OAR)
+- Lively cart driver animation replacer
 
 <details>
 <summary><strong>IED</strong></summary>
@@ -1702,6 +1755,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Rudy fix for Smoke
 - SLOPPY Spider Webs 2K
 - OIL by Ramccoid 2K
+- Torch Permanent Redone 2K
 ## 930 Environment and World Additions
 
 - Ships On The Horizon
@@ -1809,11 +1863,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - By The Order Of Jarl
 - Call and Deliver
 - Skyrim Arrow Overhaul Test
-- Better Placing POC01
 - Wildlife Impact
-- BashProofPowerAttacks
-
-## 999 Under Review
-
-- Faster Shadows
+- Bash Proof Power Attacks
+- Beneath The Bleak Falls Tower
+- Tides Of Tamriel
 

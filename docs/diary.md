@@ -209,3 +209,11 @@
 - Added `tools/esp`, read-only plugin queries against the live load order, and the `investigate-record` skill.
 - Added the `tools/hooks` path guard: it blocks writes into the MO2 mods folder and the main profile.
 - Added `tools/logs`, read-only summaries of the crash, Papyrus and SKSE logs, and the `diagnose-crash` skill.
+
+# 2026-12-06 - 921 listed mods
+
+- Synced the Ancestries profile and updated the README: new Fishing (Streamlined Fishing, Fish Anywhere With Water, Simple Fishing Overhaul, Immersive Fishing, own merge script for the fishing-supplies script) and Cloaks subsections; Riverwood Falls Lite, Ryn's Bleak Falls Tower, Whiterun watchtower and Restored Whiterun Defences mods; Potion Mixer and ARBR Empty Potion Limiter; Face Masks, Usable Skyrim Bandages and cloak/hood mods; Immersive Khajiit Caravan Mules; Cloak Distribution v2.1 and Accessory Distribution.
+- Added custom patches: Whiterun Watchtower sandbox patch and navmesh fix, Ryn's Bleakfalls Tower - Beneath The Bleakfalls Tower, ARBR - Potion Mixer Bottle Return, Blanket Scarf Fixes, Elemental Weathers LITE fixes, and Khajiit Caravan Mules - Equestrian LHBH (restores the caravan-horse template to EncHorseBrown; Equestrian's LvlHorse template made caravan mules spawn without a body). Tested in game; mules are fixed.
+- Removed the official Equestrian - Immersive Khajiit Caravan Mules patch: its LHBH conflict made it ineffective, and its `Equestrian-Imm Horses - patch.esp` needs Immersive Horses, which is not installed.
+- Removed or disabled Input Manager, Quick Commands, Left Hand Cast and Attack, Blade and Blunt - Bashing - Patch, Horsepower - SC Horses Skeleton - Patch, Cloak Distribution v1.0, Better Placing POC01 and Faster Shadows; Bash Proof Power Attacks, Beneath The Bleak Falls Tower and Tides Of Tamriel are in DEV Development.
+- README summary blocks now follow MO2 left-pane order, as the sync script has done since 2026-12-02.

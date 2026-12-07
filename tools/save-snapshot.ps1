@@ -5,7 +5,25 @@ Set-Location $repo
 $changes = git status --porcelain
 
 if (-not $changes) {
-    Write-Host "Nothing to snapshot."
+    # Clean tree, but earlier commits may not have been pushed yet.
+    $unpushed = @(git log "@{u}..HEAD" --oneline 2>$null)
+    if ($LASTEXITCODE -ne 0 -or $unpushed.Count -eq 0) {
+        Write-Host "Nothing to snapshot."
+        exit 0
+    }
+    Write-Host "Nothing to commit, but $($unpushed.Count) commit(s) not pushed:"
+    $unpushed | ForEach-Object { Write-Host "  $_" }
+    Write-Host -NoNewline "Push them? [y/N]: "
+    $answer = [Console]::In.ReadLine()
+    if ($answer -notmatch '^(?i:y|yes)$') {
+        Write-Host "Cancelled. Nothing pushed."
+        exit 0
+    }
+    git push
+    if ($LASTEXITCODE -ne 0) {
+        Write-Error "Push failed."
+        exit 1
+    }
     exit 0
 }
 

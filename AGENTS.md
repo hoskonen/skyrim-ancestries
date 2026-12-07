@@ -146,12 +146,18 @@ Prefer small commits representing logical changes to the mod list.
 
 ## Tools
 When I ask to sync or refresh the MO2 state, run `tools/sync-mo2.ps1`.
+The full sync workflow is the `sync` skill (`/sync`). The VS Code task
+"Claude: Sync README" runs it headless with `claude -p`, allowing only the
+sync commands and file edits.
 
 `tools/esp/esp.py` (Python, read-only) answers plugin questions against the
 live load order: which plugins touch a record and what each changed (`who`),
 a record's subrecords (`dump`), EditorID search (`find`) and plugin details
-(`info`). See `tools/esp/README.md`. The `investigate-record` skill
-(`.claude/skills/`) is the step-by-step workflow built on it.
+(`info`). It also shows how a whole plugin fits the load order
+(`conflicts`), including a plugin that isn't enabled yet, and what is placed
+around a reference, a point or a plugin's objects in the world (`near`). See
+`tools/esp/README.md`. The `investigate-record` and `check-new-mod` skills
+(`.claude/skills/`) are the step-by-step workflows built on it.
 
 Patch plugins are built with `tools/esp/patch.py`, from a short script in
 `F:\ClaudeTemp\<topic>\`, and validated with `esp.py check`. Don't write

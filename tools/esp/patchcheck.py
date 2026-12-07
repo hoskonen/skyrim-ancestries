@@ -19,16 +19,8 @@ import struct
 
 import espfile
 import esp
+from index import FilePlugin
 from patch import slots_for, slot_offsets, CHILD_GROUP_PARENT
-
-
-class _Fake:
-    """Enough of index.Plugin for compare()/resolve_local() on a plugin that is not (or not yet) indexed."""
-    def __init__(self, path, hdr, pos):
-        self.path, self.display = path, os.path.basename(path)
-        self.name = self.display.lower()
-        self.masters, self.light, self.localized = hdr.masters, hdr.light, hdr.localized
-        self.flags, self.mod, self.pos, self.loid = hdr.flags, None, pos, "??"
 
 
 def check(ix, path):
@@ -79,7 +71,7 @@ def check(ix, path):
         info.append(f"active in the load order at position {active.pos}")
     else:
         after = max(pos) if pos else -1
-        me = _Fake(path, hdr, after + 0.5)
+        me = FilePlugin(path, hdr, after + 0.5)
         info.append(f"not active; assumed to load right after {hdr.masters[-1] if hdr.masters else '(none)'}")
     me_name = me.name
 

@@ -6,6 +6,8 @@
   esp info <plugin>              path, providing mod, flags, masters, record counts
   esp index [--rebuild]          refresh the index (other commands do this automatically)
   esp check <file.esp>           validate a built patch against the load order (see patchcheck.py)
+  esp conflicts <plugin|file>    how a plugin's changes meet the rest of the load order (see conflicts.py)
+  esp near <ref> | --at=x,y[,z]  placed refs around a reference or point; --plugin A: around A's refs (near.py)
 
 <record> is 'Plugin.esp:01ABCD', a load-order FormID like 000D907C or FE012800, or an exact EditorID.
 Add --json to any query for machine-readable output.
@@ -62,6 +64,11 @@ def _same(ix, sig, a, pa, b, pb):
     if sig == "XCLC" and len(a) >= 12 and len(b) >= 12:
         # cell grid X, Y, then flags of which only the low bits are used; the rest is uninitialised garbage
         return a[:8] == b[:8] and (a[8] & 0x0F) == (b[8] & 0x0F)
+    if sig == "TIFC":
+        return True   # DIAL info count: bookkeeping, recomputed by the engine
+    if sig == "VHGT" and len(a) == len(b) == 1096:
+        # LAND heights: float offset + 33x33 signed deltas; the last 3 bytes are unused padding
+        return a[:1093] == b[:1093]
     if sig == "XCLR" and len(a) % 4 == 0 and len(b) % 4 == 0:
         # region list: order does not matter
         ka = sorted(ix.resolve_local(pa, w) for (w,) in struct.iter_unpack("<I", a))
@@ -276,6 +283,38 @@ def cmd_check(ix, args):
         sys.exit(1)
 
 
+def cmd_conflicts(ix, args):
+    import conflicts
+    try:
+        r = conflicts.analyse(ix, args.plugin, after=args.after)
+    except ValueError as err:
+        sys.exit(str(err))
+    if args.json:
+        print(json.dumps(r, indent=2, ensure_ascii=False))
+    else:
+        types = {t.upper() for t in args.type} if args.type else None
+        print(conflicts.format_text(r, limit=args.limit, show_all=args.all, types=types))
+
+
+def cmd_near(ix, args):
+    import near
+    types = {t.upper() for t in args.type} if args.type else None
+    try:
+        if args.plugin:
+            r = near.by_plugin(ix, args.plugin, radius=args.radius or 400, types=types, use_z=args.z,
+                               limit=args.limit or 40)
+            text = near.format_by_plugin(r)
+        elif args.target or args.at:
+            r = near.around(ix, args.at or args.target, radius=args.radius or 500, world=args.world, cell=args.cell,
+                            types=types, use_z=args.z, limit=args.limit or 60)
+            text = near.format_around(r)
+        else:
+            sys.exit("give a reference or x,y[,z], or --plugin")
+    except ValueError as err:
+        sys.exit(str(err))
+    out(args, r, text)
+
+
 def cmd_index(ix, args):
     n = ix.db.execute("SELECT COUNT(*) FROM records").fetchone()[0]
     print(f"{len(ix.plugins)} plugins, {n} records indexed")
@@ -308,6 +347,22 @@ def main():
     sp.add_argument("plugin")
     sp = add("check", cmd_check, help="validate a built patch plugin")
     sp.add_argument("file", help="path to the .esp/.esl (it need not be installed)")
+    sp = add("conflicts", cmd_conflicts, help="how a plugin fits the load order")
+    sp.add_argument("plugin", help="active plugin name, or a path to a plugin file not enabled yet")
+    sp.add_argument("--after", help="for a file: the plugin it would load after (default: last)")
+    sp.add_argument("-t", "--type", action="append", help="only these record types (repeatable)")
+    sp.add_argument("--all", action="store_true", help="also list superseded and own-only records")
+    sp.add_argument("--limit", type=int, default=25, help="rows per section")
+    sp = add("near", cmd_near, help="placed refs around a reference, a point, or a plugin's refs")
+    sp.add_argument("target", nargs="?", help="a reference, or x,y[,z] (with --world or --cell)")
+    sp.add_argument("--at", help="x,y[,z] point (use this for negative coordinates: --at=-4600,-8100)")
+    sp.add_argument("--radius", type=float, help="units (default 500; 400 with --plugin)")
+    sp.add_argument("--plugin", help="around every ref this plugin adds or moves")
+    sp.add_argument("--world", help="worldspace for x,y (default Tamriel)")
+    sp.add_argument("--cell", help="interior cell for x,y")
+    sp.add_argument("-t", "--type", action="append", help="only refs whose base is this type (repeatable)")
+    sp.add_argument("--z", action="store_true", help="3D distance (default: horizontal)")
+    sp.add_argument("--limit", type=int)
     sp = add("index", cmd_index, help="refresh the index")
     sp.add_argument("--rebuild", action="store_true", help="re-read every plugin")
     args = ap.parse_args()

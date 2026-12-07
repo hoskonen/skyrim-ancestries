@@ -15,7 +15,12 @@ python tools/esp/esp.py dump csHumanTankLvl1 -p BladeAndBlunt.esp
 python tools/esp/esp.py find WhiterunWatchtower -t CELL
 python tools/esp/esp.py info BladeAndBlunt.esp
 python tools/esp/esp.py index --rebuild
+python tools/esp/esp.py conflicts "Rervun - Build Your Starter House.esp"
+python tools/esp/esp.py conflicts "F:\path\to\New Mod.esp" --after 3DNPC.esp
 python tools/esp/esp.py check "F:\ClaudeTemp\rervun\patch\Rervun - Interesting NPCs - Patch.esp"
+python tools/esp/esp.py near 3DNPC.esp:29DCB4 --radius 300
+python tools/esp/esp.py near --at=-4600,-8100 --radius 150 -t STAT
+python tools/esp/esp.py near --plugin "Khajiit Caravan Mules.esp"
 ```
 
 A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
@@ -50,6 +55,42 @@ A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
     (`= Skyrim.esm's value, reverts X`).
   - A patch that isn't installed is assumed to load right after its last
     master.
+- `conflicts` shows how one plugin's changes meet the rest of the load order.
+  It takes an active plugin, or a file that isn't enabled yet; `--after X`
+  places that file after X, and the default is the end of the load order.
+  - **Per changed field**, compared with the copy loading just before the plugin:
+    - `reverts X`: puts back the original value over X's change;
+    - `replaces X`: X changed the field too, and this plugin sets another value;
+    - `own`: nobody before it changed the field.
+  - **Then the outcome:** `lost` (its own change is overridden later),
+    `superseded` (its revert or replace is overridden later, so it has no
+    effect), or in game.
+  - **Records:** each one is listed once, under its most important kind. ITMs
+    are listed too, except CELL/WRLD/DIAL records that only carry children.
+  - **Plugins:** which ones edit the same records (not merely carry them),
+    split into loading after and loading before.
+  - `-t TYPE`, `--all` (also superseded and own-only records), `--limit`,
+    `--json`.
+  - `test_conflicts.py` pins it to findings checked by hand.
+- `near` lists placed references (REFR, ACHR and the other placed types)
+  around a spot, using each one's winning copy, so a ref moved by a later
+  plugin shows where it ends up. Each row has:
+  - the distance and base object;
+  - who placed the ref and who edited it;
+  - persistent, disabled or deleted flags, and the enable parent.
+  - **Around a spot:** `near <ref>`, or `near --at=x,y[,z]` with `--world`
+    (default Tamriel) or `--cell` for interiors. Use the `--at=` form for
+    negative coordinates.
+  - **Around a plugin:** `near --plugin A`. For each ref A adds or moves, it
+    lists other plugins' new or edited refs within the radius, grouped by
+    plugin. Left out are vanilla refs nobody edits, edits only by generated
+    plugins (`config.GENERATED_PLUGINS`), and refs A edits itself (those
+    belong to `conflicts`).
+  - Options: `--radius` (default 500, 400 with `--plugin`), `-t BASETYPE`,
+    `--z` for 3D distance (default horizontal), `--limit`, `--json`.
+  - The positions come from a cache in the index database, refreshed per
+    changed plugin. The first build reads every plugin (about 20 seconds).
+  - `test_near.py` pins it to findings checked by hand.
 
 ## Building patches (`patch.py`)
 
@@ -99,7 +140,7 @@ p.save(r"F:\ClaudeTemp\rervun\patch")   # .esp + .zip, then runs the check; rais
 
 - There are no record definitions as in xEdit. Comparison is by bytes per subrecord.
   FormIDs that only differ because master lists differ count as equal, and
-  known noise is ignored (`XCLC` unused flag bits, `XCLR` region order).
+  known noise is ignored (`XCLC` unused flag bits, `XCLR` region order, `VHGT` padding, `DIAL TIFC` info count).
 - Localized strings (Skyrim.esm `FULL`, `DESC`) show as string ids, not text.
 - The FormID and float hints in `dump` are guesses based on value shape.
 
@@ -110,6 +151,8 @@ p.save(r"F:\ClaudeTemp\rervun\patch")   # .esp + .zip, then runs the check; rais
 - `mo2.py` — live MO2 profile: active load order, plugin file resolution
 - `patch.py` — patch builder (see above)
 - `patchcheck.py` — `esp check`
+- `conflicts.py` — `esp conflicts`; `test_conflicts.py` has its tests
+- `near.py`, `placed.py` — `esp near` and the placement cache; `test_near.py` has its tests
 - `test_patch.py` — tests for both (needs the live profile)
 - `espfile.py` — low-level plugin parsing
 - `config.py` — paths; override with `ESP_MO2_BASE`, `ESP_MO2_PROFILE`,

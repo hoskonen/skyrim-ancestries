@@ -14,7 +14,7 @@
 
 ## Vel'dun UI Settings - Tweak your settings here
 
-- Comments: "This is so that Norden updates won't wipe your preferred settings, global fontfconfig, Equipment Durability SkyUI"
+- Comments: "This is so that Ve'dun updates won't wipe your preferred settings, global fontfconfig, Equipment Durability SkyUI"
 
 ## Skills of the Wild - New Campfire Survival Skill Trees
 
@@ -321,6 +321,10 @@
 ## TS - Silver Hand Lore Overhaul
 
 - Comments: Has Lawbringer Patch
+
+## Rervun Lighting - Patch
+
+- Comments: [PATCH]
 
 ## Elemental Weathers LITE - Fixes - Patch
 

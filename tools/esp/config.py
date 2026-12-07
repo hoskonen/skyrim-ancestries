@@ -13,3 +13,6 @@ OVERWRITE_DIR = os.path.join(MO2_BASE, "overwrite")
 
 def profile_dir(profile=None):
     return os.path.join(MO2_BASE, "profiles", profile or MO2_PROFILE)
+
+# Plugins generated from the load order (re-run, not patched); `esp near --plugin` ignores their edits.
+GENERATED_PLUGINS = ["Synthesis.esp", "DynDOLOD.esm", "DynDOLOD.esp", "Occlusion.esp", "Bashed Patch, 0.esp"]

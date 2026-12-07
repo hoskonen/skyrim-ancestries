@@ -14,7 +14,7 @@ import config  # noqa: E402
 import espfile  # noqa: E402
 import patch as patchmod  # noqa: E402
 import patchcheck  # noqa: E402
-from index import Index  # noqa: E402
+from index import Index, FilePlugin  # noqa: E402
 from patch import Patch, PatchError  # noqa: E402
 
 OUT = os.path.join(config.INDEX_DIR, "test_patch")
@@ -31,7 +31,7 @@ def ok(cond, msg):
 
 def records(path):
     """{key: (type, flags, subs)} with keys resolved through the file's own masters."""
-    me = patchcheck._Fake(path, espfile.Header(path), 10 ** 6)
+    me = FilePlugin(path, espfile.Header(path), 10 ** 6)
     out = {}
     for t, fid, flags, off, groups in espfile.walk(path):
         out[ix.resolve_local(me, fid)] = (t, flags, espfile.subrecords(espfile.read_record(path, off)[3]), me)

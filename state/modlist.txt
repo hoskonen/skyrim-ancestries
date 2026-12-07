@@ -163,8 +163,8 @@
 +3DNPC Followers Reimagined - Tragedian's Interesting NPCs
 -885 ______________ NPC APPEARANCE OVERHAULS______________separator
 +Interesting Follower Requirements for Interesting NPCs
++Interesting NPCs - More Immersive Edition and Bug Fix
 +Interesting NPCs - Quest Requirement Tweaks
-+Interesting NPCs - Proper journal entries
 +Interesting NPCs (3DNPC) - Patch Collection [FOMOD]
 +Interesting NPCs (3DNPC) Script Fixes [FOMOD]
 +Interesting NPCs SE (3DNPC)
@@ -727,6 +727,7 @@
 +DrJacopo's - 3D Landscapes and Grass Library
 +Skyrim Tranquil Ponds [FOMOD]
 -460 _________________ GRASS & GROUND COVER _________________separator
++Rervun SE - Starter Home [FOMOD]
 +Roastlawyer's Restored Whiterun Defences [FOMOD]
 -HFs - Whiterun bridges REDONE
 +Whiterun Watchtower Doesn't Start Broken - Siberpunk's Cut
@@ -924,6 +925,7 @@
 +Static Mesh improvement Mod - SMIM - Quality Addon
 +Static Mesh Improvement Mod [FOMOD]
 -300 _______________________ CORE MESHES _________________________separator
++Rervun Lighting - Patch
 +Khajiit Caravan Mules - Equestrian LHBH - Patch
 +Elemental Weathers LITE - Fixes - Patch
 +Blanket Scarf Fixes v1.0

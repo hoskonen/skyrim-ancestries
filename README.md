@@ -30,6 +30,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - ARBR - Potion Mixer Bottle Return
 - Blanket Scarf Fixes v1.0
 - Elemental Weathers LITE - Fixes - Patch
+- Rervun Lighting - Patch
 - ClefJ's Winterhold - LOS2 - Patch
 - ClefJ's Winterhold - Cooking in Inns - Patch
 - Riverwood Trader Is A Mess - ELFX Shadows - Patch
@@ -360,6 +361,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Blanket Scarf Fixes v1.0
 - Elemental Weathers LITE - Fixes - Patch
 - Khajiit Caravan Mules - Equestrian LHBH - Patch
+- Rervun Lighting - Patch
 
 ## 300 Core Meshes
 
@@ -692,6 +694,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Environs - Whiterun Watchtower Doesn't Stay Broken
 - Whiterun Watchtower Doesn't Start Broken - Siberpunk's Cut
 - Roastlawyer's Restored Whiterun Defences
+- Rervun SE - Starter Home
 
 </details>
 
@@ -1652,8 +1655,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Interesting NPCs SE (3DNPC)
 - Interesting NPCs (3DNPC) Script Fixes
 - Interesting NPCs (3DNPC) - Patch Collection
-- Interesting NPCs - Proper journal entries
 - Interesting NPCs - Quest Requirement Tweaks
+- Interesting NPCs - More Immersive Edition and Bug Fix
 - Interesting Follower Requirements for Interesting NPCs
 
 ## 885 NPC Appearance Overhauls
@@ -1772,7 +1775,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Vel'dun UI Overhauls
 - Vel'dun - Favorite Wheel Theme
 - Vel'dun UI Settings - Tweak your settings here
-  - Comments: `This is so that Norden updates won't wipe your preferred settings, global fontfconfig, Equipment Durability SkyUI`
+  - Comments: `This is so that Ve'dun updates won't wipe your preferred settings, global fontfconfig, Equipment Durability SkyUI`
 ## 970 LODs
 
 <details>

@@ -18,6 +18,37 @@
       }
     },
     {
+      "label": "Claude: Sync README",
+      "detail": "Runs the /sync skill headless: sync-mo2.ps1, README reconcile, check-readme.ps1, diary entry. No commit.",
+      "type": "process",
+      "command": "claude",
+      "args": [
+        "-p",
+        "/sync",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Bash(powershell -ExecutionPolicy Bypass -File tools/sync-mo2.ps1)",
+        "Bash(powershell -ExecutionPolicy Bypass -File tools/check-readme.ps1)",
+        "Bash(git diff)",
+        "Bash(git diff *)",
+        "Bash(git status *)"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
       "label": "Check README",
       "type": "shell",
       "command": "powershell",

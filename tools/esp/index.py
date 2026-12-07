@@ -38,6 +38,15 @@ class Plugin:
         self.pos, self.loid = pos, loid
 
 
+class FilePlugin:
+    """A plugin file that is not (or not yet) in the index, at an assumed load-order position."""
+    def __init__(self, path, hdr, pos):
+        self.path, self.display = path, os.path.basename(path)
+        self.name = self.display.lower()
+        self.masters, self.light, self.localized = hdr.masters, hdr.light, hdr.localized
+        self.flags, self.mod, self.pos, self.loid = hdr.flags, None, pos, "??"
+
+
 class Index:
     def __init__(self, profile=None, refresh=True, force=False):
         self.profile = profile or config.MO2_PROFILE

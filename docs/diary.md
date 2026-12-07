@@ -217,3 +217,11 @@
 - Removed the official Equestrian - Immersive Khajiit Caravan Mules patch: its LHBH conflict made it ineffective, and its `Equestrian-Imm Horses - patch.esp` needs Immersive Horses, which is not installed.
 - Removed or disabled Input Manager, Quick Commands, Left Hand Cast and Attack, Blade and Blunt - Bashing - Patch, Horsepower - SC Horses Skeleton - Patch, Cloak Distribution v1.0, Better Placing POC01 and Faster Shadows; Bash Proof Power Attacks, Beneath The Bleak Falls Tower and Tides Of Tamriel are in DEV Development.
 - README summary blocks now follow MO2 left-pane order, as the sync script has done since 2026-12-02.
+
+# 2026-12-07 - 923 listed mods
+
+- Synced the Ancestries profile and updated the README: added Interesting NPCs - More Immersive Edition and Bug Fix (NPC, after Quest Requirement Tweaks and before Interesting Follower Requirements; needs a new game) and Rervun SE - Starter Home (Whiterun); removed Interesting NPCs - Proper journal entries, which More Immersive Edition already includes.
+- Comments: the Vel'dun UI Settings comment now says Ve'dun instead of Norden.
+- Added the own Rervun Lighting - Patch (Custom Patches). Synthesis has been re-run since Rervun was installed, and it now carries Rervun's landscape edits.
+- Built, but have not installed, an Azzarian camp patch for Rervun and Interesting NPCs. It moves Azzarian's safe out from under the built house to the chimney, and his campfires now disappear with the ruin.
+- Tools: added the patch builder `tools/esp/patch.py` with `esp check`, plus `esp conflicts` (how a plugin's changes meet the load order, also for mods that aren't enabled yet) and `esp near` (placed references around a spot or a plugin's objects), with the `build-patch` and `check-new-mod` skills.

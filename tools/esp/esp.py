@@ -5,6 +5,7 @@
   esp find <text> [-t TYPE]      records whose EditorID contains text
   esp info <plugin>              path, providing mod, flags, masters, record counts
   esp index [--rebuild]          refresh the index (other commands do this automatically)
+  esp check <file.esp>           validate a built patch against the load order (see patchcheck.py)
 
 <record> is 'Plugin.esp:01ABCD', a load-order FormID like 000D907C or FE012800, or an exact EditorID.
 Add --json to any query for machine-readable output.
@@ -17,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # works under python -I too
 import espfile  # noqa: E402
-from index import Index  # noqa: E402
+from index import Index, NotFound  # noqa: E402
 
 LSTRING_SIGS = {"FULL", "DESC", "SHRT", "ITXT", "RNAM", "NNAM", "CNAM", "DNAM"}
 FLAG_NAMES = {0x20: "deleted", 0x400: "persistent", 0x800: "initially disabled", 0x40000: "compressed"}
@@ -124,7 +125,8 @@ def cmd_who(ix, args):
                     gw, gi = _grouped(subs[-1]), _grouped(subs[i])
                     lost = [s for s in c + a + r
                             if len(gw.get(s, [])) != len(gi.get(s, [])) or not all(
-                                _same(ix, s, x, v["plugin"], y, vers[-1]["plugin"]) for x, y in zip(gi[s], gw[s]))]
+                                _same(ix, s, x, v["plugin"], y, vers[-1]["plugin"])
+                                for x, y in zip(gi.get(s, []), gw.get(s, [])))]
                     if lost:
                         row["lost"] = lost
             rows.append(row)
@@ -266,6 +268,14 @@ def cmd_info(ix, args):
     out(args, data, "\n".join(lines))
 
 
+def cmd_check(ix, args):
+    import patchcheck
+    r = patchcheck.check(ix, args.file)
+    out(args, r, patchcheck.format_text(r))
+    if r["errors"]:
+        sys.exit(1)
+
+
 def cmd_index(ix, args):
     n = ix.db.execute("SELECT COUNT(*) FROM records").fetchone()[0]
     print(f"{len(ix.plugins)} plugins, {n} records indexed")
@@ -296,6 +306,8 @@ def main():
     sp.add_argument("--limit", type=int, default=50)
     sp = add("info", cmd_info, help="plugin details")
     sp.add_argument("plugin")
+    sp = add("check", cmd_check, help="validate a built patch plugin")
+    sp.add_argument("file", help="path to the .esp/.esl (it need not be installed)")
     sp = add("index", cmd_index, help="refresh the index")
     sp.add_argument("--rebuild", action="store_true", help="re-read every plugin")
     args = ap.parse_args()
@@ -303,7 +315,7 @@ def main():
     try:
         ix = Index(args.profile, force=getattr(args, "rebuild", False))
         args.fn(ix, args)
-    except KeyError as e:
+    except NotFound as e:
         sys.exit(str(e).strip("'\""))
 
 

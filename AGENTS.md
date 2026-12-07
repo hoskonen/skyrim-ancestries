@@ -153,6 +153,11 @@ a record's subrecords (`dump`), EditorID search (`find`) and plugin details
 (`info`). See `tools/esp/README.md`. The `investigate-record` skill
 (`.claude/skills/`) is the step-by-step workflow built on it.
 
+Patch plugins are built with `tools/esp/patch.py`, from a short script in
+`F:\ClaudeTemp\<topic>\`, and validated with `esp.py check`. Don't write
+plugin bytes by hand. The output is a zip the user installs; never write into
+the mods folder or the profile. The `build-patch` skill is the workflow.
+
 `tools/logs/logs.py` (Python, read-only) summarises the game's logs: the last
 session (`recent`), Crash Logger crash logs (`crash`), Papyrus errors grouped
 by script (`papyrus`) and the SKSE loader and plugin logs (`skse`). DLLs and

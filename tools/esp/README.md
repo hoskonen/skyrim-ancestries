@@ -1,6 +1,7 @@
 # esp — plugin queries against the live load order
 
-Read-only. Reads the live MO2 profile (`loadorder.txt`, `plugins.txt`,
+Read-only on the MO2 setup: patches are built into `F:\ClaudeTemp` only, and
+the builder refuses the mods, profile and Overwrite folders. Reads the live MO2 profile (`loadorder.txt`, `plugins.txt`,
 `modlist.txt`), finds each active plugin in the mod folders, Overwrite or game
 Data, and keeps an SQLite index of every record in `F:\ClaudeTemp\esp-index`.
 Every command refreshes the index first, re-reading only plugins whose file
@@ -14,6 +15,7 @@ python tools/esp/esp.py dump csHumanTankLvl1 -p BladeAndBlunt.esp
 python tools/esp/esp.py find WhiterunWatchtower -t CELL
 python tools/esp/esp.py info BladeAndBlunt.esp
 python tools/esp/esp.py index --rebuild
+python tools/esp/esp.py check "F:\ClaudeTemp\rervun\patch\Rervun - Interesting NPCs - Patch.esp"
 ```
 
 A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
@@ -31,6 +33,67 @@ A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
   type and EditorID. Float-looking arrays are shown as floats.
 - `find` searches EditorIDs (substring, case-insensitive), optionally by type.
 - `info` shows a plugin's path, providing mod, flags, masters and record counts.
+- `check` validates a built patch plugin; it need not be installed.
+  - **Errors:**
+    - broken group sizes;
+    - inactive or out-of-order masters;
+    - overrides of records the masters don't have;
+    - FormIDs in known fields that point past the master list or at missing records;
+    - new records outside the light range.
+  - **Warnings:**
+    - ITMs;
+    - a parent CELL/WRLD/DIAL that the patch would win with different data;
+    - a wrong HEDR record count;
+    - missing masters of masters.
+  - **Per record:** what the patch changes against the copy it overrides,
+    and whether a changed value is an older plugin's
+    (`= Skyrim.esm's value, reverts X`).
+  - A patch that isn't installed is assumed to load right after its last
+    master.
+
+## Building patches (`patch.py`)
+
+Patches are built by a short script in `F:\ClaudeTemp\<topic>\` on top of
+`patch.py`, never with hand-written bytes:
+
+```python
+import struct, sys
+sys.path.insert(0, r"F:\Modding\Skyrim\Ancestries-Codex\tools\esp")
+from patch import Patch
+
+p = Patch("Rervun - Interesting NPCs - Patch.esp", description="One sentence for the plugin header.")
+p.copy("3DNPC.esp:29DCB4").set_placement(pos=(-4516.3, -7795.6, -5770.6), rot_deg=(-60, 19.5, -79.1))
+p.copy("3DNPC.esp:29DCB6").insert("XESP", struct.pack("<II", 0, 1),
+                                  fids={0: "Rervun - Build Your Starter House.esp:000D62"}, before="DATA")
+r = p.copy("Skyrim.esm:102D71", source="LHBH - Equestrian patch.esp")
+r.set_fid("TPLT", "EncHorseBrown")
+p.new("FLST", "MyList", [("LNAM", b"\0" * 4, {0: "DLC1ReflexesCount"})])
+p.save(r"F:\ClaudeTemp\rervun\patch")   # .esp + .zip, then runs the check; raises on errors
+```
+
+- **Naming records:** the same forms as elsewhere (`Plugin.esp:FORMID`, a
+  load-order FormID, or an EditorID). `copy` takes the winning copy outside
+  the patch unless `source=` names a plugin.
+- **FormIDs and masters:** FormIDs are kept as (plugin, object) pairs and
+  written at save. The masters are the referenced plugins plus their own
+  masters, in load order. The author is `hoskope`, and the ESL flag is set by
+  default.
+- **Remapping:** copied fields are remapped where the FormID positions are
+  known (`FID_SLOTS`). Other fields are copied as raw bytes, which is only
+  safe when the source plugin's master indices match the patch's. Otherwise
+  `save` refuses and names the fields: add them to `FID_SLOTS`, or to
+  `NO_FIDS` if they hold no FormIDs.
+- **Placed and child records** keep their group in the source (world, block,
+  cell, persistent or temporary, topic). Their CELL/WRLD/DIAL parents are
+  added at save from the latest plugin before the patch whose copy fits the
+  master list, so they carry current values. To choose a parent's copy
+  yourself, `copy(cell)` it first.
+- **Not supported yet:**
+  - new placed records;
+  - text from localized strings (`drop=` the field, or copy from a
+    non-localized plugin);
+  - editing an existing plugin in place.
+- `test_patch.py` tests the builder and the check against the live profile.
 
 ## Limits
 
@@ -45,6 +108,9 @@ A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
 - `esp.py` — command line
 - `index.py` — SQLite index and lookups
 - `mo2.py` — live MO2 profile: active load order, plugin file resolution
+- `patch.py` — patch builder (see above)
+- `patchcheck.py` — `esp check`
+- `test_patch.py` — tests for both (needs the live profile)
 - `espfile.py` — low-level plugin parsing
 - `config.py` — paths; override with `ESP_MO2_BASE`, `ESP_MO2_PROFILE`,
   `ESP_GAME_DATA`, `ESP_INDEX_DIR`

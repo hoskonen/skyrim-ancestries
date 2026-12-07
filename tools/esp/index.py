@@ -20,6 +20,10 @@ CREATE INDEX IF NOT EXISTS r_plugin ON records(plugin);
 """
 
 
+class NotFound(KeyError):
+    """A plugin or load-order index the user named does not exist; shown as a plain message."""
+
+
 def log(msg):
     print(msg, file=sys.stderr, flush=True)
 
@@ -123,7 +127,7 @@ class Index:
     def plugin(self, name):
         p = self.plugins.get(name.lower())
         if not p:
-            raise KeyError(f"plugin is not active in profile {self.profile}: {name}")
+            raise NotFound(f"plugin is not active in profile {self.profile}: {name}")
         return p
 
     def resolve_local(self, plugin, fid):
@@ -147,7 +151,7 @@ class Index:
                 p = self.by_loid.get(f"{v >> 24:02X}")
                 obj = v & 0xFFFFFF
             if not p:
-                raise KeyError(f"no active plugin at load-order index of {text}")
+                raise NotFound(f"no active plugin at load-order index of {text}")
             return p.name, obj
         return None
 

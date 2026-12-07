@@ -74,6 +74,35 @@ def scan(path):
         i = start + size
 
 
+def walk(path):
+    """Yield (type, fid, flags, offset, groups) for every record, where groups is the tuple of enclosing
+    (group type, raw 4-byte label) from the top group down. Raises ValueError on a broken group size."""
+    with open(path, "rb") as f:
+        b = f.read()
+    n = len(b)
+    stack = []  # (end offset, group type, label)
+    i = 24 + struct.unpack_from("<I", b, 4)[0]
+    while i < n:
+        while stack and i >= stack[-1][0]:
+            if i > stack[-1][0]:
+                raise ValueError(f"{path}: record at {i:#x} runs past the end of its group")
+            stack.pop()
+        t = b[i:i + 4]
+        size = struct.unpack_from("<I", b, i + 4)[0]
+        if t == b"GRUP":
+            gtype = struct.unpack_from("<i", b, i + 12)[0]
+            if size < 24 or i + size > (stack[-1][0] if stack else n):
+                raise ValueError(f"{path}: group at {i:#x} has a bad size {size}")
+            stack.append((i + size, gtype, bytes(b[i + 8:i + 12])))
+            i += 24
+            continue
+        flags, fid = struct.unpack_from("<II", b, i + 8)
+        if i + 24 + size > (stack[-1][0] if stack else n):
+            raise ValueError(f"{path}: record {t!r} {fid:08X} at {i:#x} runs past the end of its group")
+        yield t.decode("latin1"), fid, flags, i, tuple((g, lab) for _, g, lab in stack)
+        i += 24 + size
+
+
 def read_record(path, offset):
     """(type, fid, flags, body bytes) of the record at offset, decompressed."""
     with open(path, "rb") as f:

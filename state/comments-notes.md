@@ -318,9 +318,39 @@
 
 - Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<pre style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; line-height:19px; background-color:#193549;\"><span style=\" font-family:'Dank Mono','Consolas','Courier New','monospace','Consolas','Courier New','monospace'; font-size:14px; color:#e1efff;\">Let SLaWF meshes overwrite SMIM,Enhanced texture detail (UV-tweaks), ELFX and No Sunlight Through Mountains.</span></pre>\n<pre style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; background-color:#193549;\"><span style=\" font-family:'Dank Mono','Consolas','Courier New','monospace','Consolas','Courier New','monospace'; font-size:14px; color:#e1efff;\">Let meshes from other WiZkiD, Majestic Mountains and Flickering Meshes Fix overwrite SLaWF.</span></pre>\n<pre style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; background-color:#193549;\"><span style=\" font-family:'Dank Mono','Consolas','Courier New','monospace','Consolas','Courier New','monospace'; font-size:14px; color:#e1efff;\">For other mods you can decide which mod should win the conflict yourself. SLaWF meshes are fixed carefully, especially regarding collisions, therefore you can overwrite most other mesh fix mods. If it's necessary, you can let other mods overwrite SLaWF at the cost of losing our fixes for those meshes.</span></pre></body></html>"
 
+## Ancestries - Window Emittance Consistency - Additions
+
+- Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">-Rorikstead Wagons</p></body></html>"
+
 ## TS - Silver Hand Lore Overhaul
 
 - Comments: Has Lawbringer Patch
+
+## Wounds - Apothecary - Patch
+
+- Comments: [PATCH]
+
+## Fully Harvest Hanging Carcasses - Apothecary - Patch
+
+- Comments: [PATCH]
+
+## College of Winterhold - QE ICE AIO - Patch
+
+- Comments: [PATCH]
+
+- Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">College of Winterhold - QE ICE AIO - Patch — merges MG01 (Quest Expansion + ICE + AIO), keeps USSEP bridge navmesh water flags</p></body></html>"
+
+## Winterhold - Expanded Ruins - No Dungeon - ClefJ Winterhold - Patch
+
+- Comments: [PATCH]
+
+## Winterhold Smithy Ruins - ClefJ's Winterhold - Patch
+
+- Comments: [PATCH]
+
+## Rervun - Interesting NPCs - Patch
+
+- Comments: [PATCH]
 
 ## Rervun Lighting - Patch
 
@@ -421,6 +451,10 @@
 ## Animated Interactions SKSE
 
 - Comments: "If using with Jayserpa's Immersive Interactions (recommended), disable the conflicting options with the mod's MCM."
+
+## Glow Be Gone Redone [SKSE]
+
+- Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">RemoveWeaponFX = false</p></body></html>"
 
 ## EngineFixes
 

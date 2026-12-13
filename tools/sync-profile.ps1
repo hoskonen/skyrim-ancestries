@@ -2,6 +2,10 @@
 # profile's mod order, enabled states and plugin order, then applies the
 # sub-profile's rules from profile-rules\<Profile>.txt.
 #
+# A rules file with "default: disabled" makes an allowlist profile (Debug):
+# every mod starts off, keep/enable rules and -Test turn mods on, and the mods
+# that provide missing masters are switched on automatically.
+#
 # Preview (default) changes no files. -Apply asks before writing, backs up the
 # target profile's files first and never writes to the main profile.
 param(
@@ -9,8 +13,17 @@ param(
     [string]$MainProfile = "Ancestries",
     [switch]$Apply,
     [switch]$Yes,
+    [switch]$Full,
+    # Mods to turn on for this run, comma separated; a unique part of the name
+    # is enough. "none" or empty = no test mods.
+    [string]$Test = "",
+    # Write the three files to this folder instead of the profile (for checking
+    # the result); changes no profile.
+    [string]$SaveTo = "",
     [string]$ProfilesPath = "F:\Modding\Skyrim\Ancestries\profiles",
     [string]$ModsPath = "F:\Modding\Skyrim\Ancestries\mods",
+    [string]$OverwritePath = "F:\Modding\Skyrim\Ancestries\overwrite",
+    [string]$GameDataPath = "F:\SteamLibrary\steamapps\common\Skyrim Special Edition\Data",
     [string]$BackupPath = "F:\Modding\Skyrim\Ancestries\profile-sync-backups",
     [string]$RulesPath
 )
@@ -96,21 +109,26 @@ function Get-Rules {
         $text = $line.Trim()
         if (-not $text -or $text.StartsWith("#")) { continue }
 
-        if ($text -match '^disable:\s*(.+)$') {
-            $rules += [pscustomobject]@{ Kind = "disable"; Text = $text; ModName = $Matches[1].Trim() }
+        if ($text -match '^default:\s*(disabled|enabled)$') {
+            $rules += [pscustomobject]@{ Kind = "default"; Text = $text; Value = $Matches[1].ToLowerInvariant() }
             continue
         }
 
-        if ($text -match '^disable-in:\s*([^/|]+?)\s*(?:/\s*([^|]+?)\s*)?(?:\|\s*(.+))?$') {
+        if ($text -match '^(disable|keep|enable):\s*(.+)$') {
+            $rules += [pscustomobject]@{ Kind = $Matches[1].ToLowerInvariant(); Text = $text; ModName = $Matches[2].Trim() }
+            continue
+        }
+
+        if ($text -match '^(disable-in|keep-in):\s*([^/|]+?)\s*(?:/\s*([^|]+?)\s*)?(?:\|\s*(.+))?$') {
             $words = @()
-            if ($Matches[3]) {
-                $words = @($Matches[3].Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+            if ($Matches[4]) {
+                $words = @($Matches[4].Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ })
             }
             $rules += [pscustomobject]@{
-                Kind = "disable-in"
+                Kind = $Matches[1].ToLowerInvariant()
                 Text = $text
-                Main = ($Matches[1] -replace '\s+', ' ').Trim()
-                Sub = if ($Matches[2]) { $Matches[2].Trim() } else { "" }
+                Main = ($Matches[2] -replace '\s+', ' ').Trim()
+                Sub = if ($Matches[3]) { $Matches[3].Trim() } else { "" }
                 Words = $words
             }
             continue
@@ -124,7 +142,7 @@ function Get-Rules {
 function Test-RuleMatch {
     param($Rule, $Entry)
     if ($Entry.IsSeparator) { return $false }
-    if ($Rule.Kind -eq "disable") { return $Entry.Name -ieq $Rule.ModName }
+    if (@("disable", "keep", "enable") -contains $Rule.Kind) { return $Entry.Name -ieq $Rule.ModName }
     if ($Entry.Main -ine $Rule.Main) { return $false }
     if ($Rule.Sub -and $Entry.Sub -ine $Rule.Sub) { return $false }
     if ($Rule.Words.Count -eq 0) { return $true }
@@ -167,12 +185,16 @@ function Get-PluginMasters {
 }
 
 function Write-List {
-    param([string]$Title, [string[]]$Items)
+    # Long lists are cut to $Max items unless -Full is given.
+    param([string]$Title, [string[]]$Items, [int]$Max = 0)
     Write-Host $Title
     if (-not $Items -or $Items.Count -eq 0) {
         Write-Host "  (none)"
     } else {
-        foreach ($item in $Items) { Write-Host "  $item" }
+        $shown = $Items
+        if ($Max -gt 0 -and -not $Full -and $Items.Count -gt $Max) { $shown = @($Items[0..($Max - 1)]) }
+        foreach ($item in $shown) { Write-Host "  $item" }
+        if ($shown.Count -lt $Items.Count) { Write-Host "  ... and $($Items.Count - $shown.Count) more (-Full lists all)" }
     }
     Write-Host ""
 }
@@ -257,84 +279,302 @@ if ($unexpected.Count -gt 0) {
 }
 
 # --- Apply rules ---
-$ruleDisabled = @{}
+$mods = @($mainEntries | Where-Object { -not $_.IsSeparator })
+$mainEnabled = @{}
+$state = @{}
+foreach ($entry in $mods) {
+    $mainEnabled[$entry.Name] = $entry.Enabled
+    $state[$entry.Name] = $entry.Enabled
+}
+
+function Get-StateText {
+    param([string]$Name)
+    $now = if ($state[$Name]) { "enabled" } else { "disabled" }
+    $before = if ($mainEnabled[$Name]) { "enabled" } else { "disabled" }
+    if ($now -eq $before) { return "$now, as in $MainProfile" }
+    return "$before in $MainProfile -> $now"
+}
+
 $ruleReport = @()
 $ruleProblems = @()
-foreach ($rule in $rules) {
-    if ($rule.Kind -eq "disable-in") {
-        $sectionFound = @($mainEntries | Where-Object { $_.Main -ieq $rule.Main -and (-not $rule.Sub -or $_.Sub -ieq $rule.Sub) }).Count -gt 0
-        if (-not $sectionFound) { $ruleProblems += "separator not found for rule: $($rule.Text)" }
-    }
-    $matched = @($mainEntries | Where-Object { Test-RuleMatch $rule $_ })
-    if ($rule.Kind -eq "disable" -and $matched.Count -eq 0) { $ruleProblems += "mod not found for rule: $($rule.Text)" }
-    $ruleReport += "$($rule.Text)"
-    if ($matched.Count -eq 0) { $ruleReport += "    (matches no mods)" }
-    foreach ($entry in $matched) {
-        $ruleDisabled[$entry.Name] = $true
-        $state = if ($entry.Enabled) { "enabled in $MainProfile -> disabled" } else { "already disabled in $MainProfile" }
-        $ruleReport += "    $($entry.Name)  ($state)"
+$defaultRules = @($rules | Where-Object { $_.Kind -eq "default" })
+if ($defaultRules.Count -gt 1) { $ruleProblems += "more than one default: rule" }
+$allowlist = ($defaultRules.Count -gt 0 -and $defaultRules[-1].Value -eq "disabled")
+if ($allowlist) {
+    foreach ($entry in $mods) { $state[$entry.Name] = $false }
+    $ruleReport += "default: disabled"
+    $ruleReport += "    every mod starts disabled ($(@($mods | Where-Object { $_.Enabled }).Count) are enabled in $MainProfile)"
+}
+
+# keep (main's state), then disable, then enable; their order in the file does not matter.
+foreach ($kind in @("keep", "disable", "enable")) {
+    foreach ($rule in @($rules | Where-Object { $_.Kind -eq $kind -or $_.Kind -eq "$kind-in" })) {
+        $isSection = $rule.Kind.EndsWith("-in")
+        if ($isSection) {
+            $sectionFound = @($mainEntries | Where-Object { $_.Main -ieq $rule.Main -and (-not $rule.Sub -or $_.Sub -ieq $rule.Sub) }).Count -gt 0
+            if (-not $sectionFound) { $ruleProblems += "separator not found for rule: $($rule.Text)" }
+        }
+        $matched = @($mods | Where-Object { Test-RuleMatch $rule $_ })
+        if (-not $isSection -and $matched.Count -eq 0) { $ruleProblems += "mod not found for rule: $($rule.Text)" }
+        $ruleReport += "$($rule.Text)"
+        if ($matched.Count -eq 0) { $ruleReport += "    (matches no mods)" }
+        foreach ($entry in $matched) {
+            $state[$entry.Name] = switch ($kind) {
+                "keep" { $mainEnabled[$entry.Name] }
+                "disable" { $false }
+                "enable" { $true }
+            }
+            $ruleReport += "    $($entry.Name)  ($(Get-StateText $entry.Name))"
+        }
     }
 }
+
+# Test mods for this run.
+$testNames = @()
+foreach ($item in @($Test.Split(",") | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -ine "none" })) {
+    $found = @($mods | Where-Object { $_.Name -ieq $item })
+    if ($found.Count -eq 0) {
+        $found = @($mods | Where-Object { $_.Name.IndexOf($item, [StringComparison]::OrdinalIgnoreCase) -ge 0 })
+    }
+    if ($found.Count -eq 1) {
+        $testNames += $found[0].Name
+    } elseif ($found.Count -eq 0) {
+        $ruleProblems += "-Test '$item' matches no mod"
+    } else {
+        $sample = @($found | Select-Object -First 8 | ForEach-Object { $_.Name }) -join "; "
+        $ruleProblems += "-Test '$item' matches $($found.Count) mods, give more of the name: $sample"
+    }
+}
+
 if ($ruleProblems.Count -gt 0) {
     Write-List "BLOCKED: rules do not match the $MainProfile modlist" $ruleProblems
     Write-Host "No files changed."
     exit 1
 }
 
-# New modlist: main's lines in main's order, rule matches forced to disabled.
+# Mods turned on that are off in main get all their plugins on; mods that keep
+# main's state keep main's plugin checkboxes.
+$forceAll = @{}
+foreach ($name in $testNames) { $state[$name] = $true; $forceAll[$name] = $true }
+foreach ($entry in $mods) {
+    if ($state[$entry.Name] -and -not $mainEnabled[$entry.Name]) { $forceAll[$entry.Name] = $true }
+}
+
+# --- Plugins ---
+$baseMasters = @("skyrim.esm", "update.esm", "dawnguard.esm", "hearthfires.esm", "dragonborn.esm")
+# Creation Club plugins listed in Skyrim.ccc load implicitly, like the base masters.
+$cccPath = Join-Path (Split-Path -Parent $GameDataPath) "Skyrim.ccc"
+if (Test-Path -LiteralPath $cccPath -PathType Leaf) {
+    foreach ($line in (Get-Content -LiteralPath $cccPath)) {
+        $name = $line.Trim()
+        if ($name -and (Test-Path -LiteralPath (Join-Path $GameDataPath $name) -PathType Leaf)) { $baseMasters += $name.ToLowerInvariant() }
+    }
+}
+$modPlugins = @{}
+$providers = @{}
+$pluginNames = @{}
+foreach ($entry in $mods) {
+    $files = @(Get-PluginFiles $entry.Name)
+    $modPlugins[$entry.Name] = $files
+    foreach ($file in $files) {
+        $key = $file.Name.ToLowerInvariant()
+        if (-not $providers.ContainsKey($key)) { $providers[$key] = New-Object System.Collections.ArrayList }
+        [void]$providers[$key].Add($entry.Name)
+        $pluginNames[$key] = $file.Name
+    }
+}
+# Plugins outside mods: game Data, then Overwrite (which wins).
+$loosePaths = @{}
+foreach ($dir in @($GameDataPath, $OverwritePath)) {
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+    foreach ($file in @(Get-ChildItem -LiteralPath $dir -File -Force | Where-Object { $pluginExtensions -contains $_.Extension.ToLowerInvariant() })) {
+        $key = $file.Name.ToLowerInvariant()
+        $loosePaths[$key] = $file.FullName
+        if (-not $pluginNames.ContainsKey($key)) { $pluginNames[$key] = $file.Name }
+    }
+}
+$mainActive = @{}
+$mainListed = @{}
+foreach ($line in $mainPlugins.Lines) {
+    if (-not $line -or $line.StartsWith("#")) { continue }
+    $name = $line.TrimStart("*")
+    $key = $name.ToLowerInvariant()
+    $mainListed[$key] = $name
+    if (-not $pluginNames.ContainsKey($key)) { $pluginNames[$key] = $name }
+    if ($line.StartsWith("*")) { $mainActive[$key] = $true }
+}
+
+$forcedPlugins = @{}
+$looseOff = [ordered]@{}
+
+function Get-ActivePlugins {
+    $active = @{}
+    foreach ($entry in $mods) {
+        if (-not $state[$entry.Name]) { continue }
+        $all = $forceAll.ContainsKey($entry.Name)
+        foreach ($file in $modPlugins[$entry.Name]) {
+            $key = $file.Name.ToLowerInvariant()
+            if ($all -or $mainActive.ContainsKey($key) -or $forcedPlugins.ContainsKey($key)) { $active[$key] = $true }
+        }
+    }
+    foreach ($key in @($mainActive.Keys) + @($forcedPlugins.Keys)) {
+        if ($providers.ContainsKey($key) -or $looseOff.Contains($key)) { continue }
+        $active[$key] = $true
+    }
+    return $active
+}
+
+function Get-PluginPath {
+    # The winning copy: the highest-priority enabled mod, else Overwrite/Data.
+    param([string]$Key)
+    if ($providers.ContainsKey($Key)) {
+        for ($i = $providers[$Key].Count - 1; $i -ge 0; $i--) {
+            $name = $providers[$Key][$i]
+            if ($state[$name]) {
+                foreach ($file in $modPlugins[$name]) {
+                    if ($file.Name -ieq $Key) { return $file.FullName }
+                }
+            }
+        }
+    }
+    if ($loosePaths.ContainsKey($Key)) { return $loosePaths[$Key] }
+    return $null
+}
+
+$mastersCache = @{}
+function Get-CachedMasters {
+    param([string]$Path)
+    if (-not $mastersCache.ContainsKey($Path)) { $mastersCache[$Path] = @(Get-PluginMasters $Path) }
+    return $mastersCache[$Path]
+}
+
+# Allowlist: switch on the mods that provide missing masters; plugins outside
+# mods (Bashed Patch, Overwrite) with missing masters are turned off instead.
+$autoReport = @()
+if ($allowlist) {
+    $rounds = 0
+    do {
+        $changed = $false
+        $active = Get-ActivePlugins
+        foreach ($key in @($active.Keys)) {
+            $path = Get-PluginPath $key
+            if (-not $path) { continue }
+            $isLoose = -not $providers.ContainsKey($key)
+            foreach ($master in (Get-CachedMasters $path)) {
+                $masterKey = $master.ToLowerInvariant()
+                if ($active.ContainsKey($masterKey) -or $baseMasters -contains $masterKey) { continue }
+                if ($isLoose) {
+                    $looseOff[$key] = "$($pluginNames[$key])  (needs $master)"
+                    $changed = $true
+                    break
+                }
+                if ($providers.ContainsKey($masterKey)) {
+                    $candidates = @($providers[$masterKey])
+                    $best = $candidates[-1]
+                    for ($i = $candidates.Count - 1; $i -ge 0; $i--) {
+                        if ($mainEnabled[$candidates[$i]]) { $best = $candidates[$i]; break }
+                    }
+                    if (-not $state[$best]) {
+                        $state[$best] = $true
+                        if (-not $mainEnabled[$best]) { $forceAll[$best] = $true }
+                        $autoReport += "$best  (has $master, a master of $($pluginNames[$key]))"
+                    }
+                    $forcedPlugins[$masterKey] = $true
+                    $active[$masterKey] = $true
+                    $changed = $true
+                } elseif ($loosePaths.ContainsKey($masterKey)) {
+                    $forcedPlugins[$masterKey] = $true
+                    $active[$masterKey] = $true
+                    $changed = $true
+                }
+            }
+        }
+        $rounds++
+    } while ($changed -and $rounds -lt 50)
+}
+
+$active = Get-ActivePlugins
+
+# Every active plugin's masters must be active.
+$masterWarnings = @()
+foreach ($key in @($active.Keys | Sort-Object)) {
+    $path = Get-PluginPath $key
+    if (-not $path) { continue }
+    try {
+        foreach ($master in (Get-CachedMasters $path)) {
+            $masterKey = $master.ToLowerInvariant()
+            if (-not $active.ContainsKey($masterKey) -and $baseMasters -notcontains $masterKey) {
+                $masterWarnings += "$($pluginNames[$key]) needs $master (not active)"
+            }
+        }
+    } catch {
+        $masterWarnings += "$($pluginNames[$key]) could not be read: $($_.Exception.Message)"
+    }
+}
+
+$ruleDisabled = @{}
+foreach ($entry in $mods) {
+    if ($mainEnabled[$entry.Name] -and -not $state[$entry.Name]) { $ruleDisabled[$entry.Name] = $true }
+}
+
+# New modlist: main's lines in main's order with the new states.
 $newModlistLines = @(foreach ($line in $mainModlist.Lines) {
-    if ($line.StartsWith("+") -and $ruleDisabled.ContainsKey($line.Substring(1))) { "-" + $line.Substring(1) } else { $line }
-})
-
-# Plugins from rule-disabled mods are turned off unless an enabled mod also provides them.
-$enabledAfter = @{}
-foreach ($entry in $mainEntries) {
-    if ($entry.Enabled -and -not $entry.IsSeparator -and -not $ruleDisabled.ContainsKey($entry.Name)) { $enabledAfter[$entry.Name] = $true }
-}
-$providedByEnabled = @{}
-$pluginPaths = @{}
-foreach ($name in $enabledAfter.Keys) {
-    foreach ($file in (Get-PluginFiles $name)) {
-        $key = $file.Name.ToLowerInvariant()
-        $providedByEnabled[$key] = $true
-        if (-not $pluginPaths.ContainsKey($key)) { $pluginPaths[$key] = $file.FullName }
-    }
-}
-$rulePlugins = @{}
-foreach ($name in $ruleDisabled.Keys) {
-    foreach ($file in (Get-PluginFiles $name)) {
-        $key = $file.Name.ToLowerInvariant()
-        if (-not $providedByEnabled.ContainsKey($key)) { $rulePlugins[$key] = $file.Name }
-    }
-}
-
-$pluginsTurnedOff = @()
-$newPluginLines = @(foreach ($line in $mainPlugins.Lines) {
-    if ($line.StartsWith("*") -and $rulePlugins.ContainsKey($line.Substring(1).ToLowerInvariant())) {
-        $pluginsTurnedOff += $line.Substring(1)
-        $line.Substring(1)
+    if (($line.StartsWith("+") -or $line.StartsWith("-")) -and $state.ContainsKey($line.Substring(1))) {
+        $(if ($state[$line.Substring(1)]) { "+" } else { "-" }) + $line.Substring(1)
     } else {
         $line
     }
 })
 
-# Warn when an active plugin needs a master that the rules turn off.
-$masterWarnings = @()
-if ($rulePlugins.Count -gt 0) {
-    foreach ($line in $newPluginLines) {
-        if (-not $line.StartsWith("*")) { continue }
-        $plugin = $line.Substring(1)
-        $path = $pluginPaths[$plugin.ToLowerInvariant()]
-        if (-not $path) { continue }
-        try {
-            foreach ($master in (Get-PluginMasters $path)) {
-                if ($rulePlugins.ContainsKey($master.ToLowerInvariant())) {
-                    $masterWarnings += "$plugin needs $master (turned off by the rules)"
-                }
-            }
-        } catch {
-            $masterWarnings += "$plugin could not be read: $($_.Exception.Message)"
+# New plugins.txt: main's order, checkboxes from the active set.
+$pluginsTurnedOff = @()
+$pluginsTurnedOn = @()
+$newPluginLines = @(foreach ($line in $mainPlugins.Lines) {
+    if (-not $line -or $line.StartsWith("#")) { $line; continue }
+    $name = $line.TrimStart("*")
+    $isOn = $line.StartsWith("*")
+    $want = $active.ContainsKey($name.ToLowerInvariant())
+    if ($isOn -and -not $want) { $pluginsTurnedOff += $name; $name }
+    elseif (-not $isOn -and $want) { $pluginsTurnedOn += $name; "*" + $name }
+    else { $line }
+})
+
+# Active plugins main does not list (mods off in main) go at the end, masters first.
+$toAdd = @($active.Keys | Where-Object { -not $mainListed.ContainsKey($_) -and $baseMasters -notcontains $_ } | Sort-Object)
+$script:addOrder = New-Object System.Collections.ArrayList
+$script:addSeen = @{}
+function Add-InMasterOrder {
+    param([string]$Key)
+    if ($script:addSeen.ContainsKey($Key)) { return }
+    $script:addSeen[$Key] = $true
+    $path = Get-PluginPath $Key
+    if ($path) {
+        foreach ($master in (Get-CachedMasters $path)) {
+            $masterKey = $master.ToLowerInvariant()
+            if ($toAdd -contains $masterKey) { Add-InMasterOrder $masterKey }
         }
+    }
+    [void]$script:addOrder.Add($Key)
+}
+foreach ($key in $toAdd) { Add-InMasterOrder $key }
+
+$newLoadorderLines = @($mainLoadorder.Lines)
+$loadorderListed = @{}
+foreach ($line in $mainLoadorder.Lines) { if ($line -and -not $line.StartsWith("#")) { $loadorderListed[$line.ToLowerInvariant()] = $true } }
+foreach ($key in $script:addOrder) {
+    $name = $pluginNames[$key]
+    $newPluginLines += "*$name"
+    $pluginsTurnedOn += "$name  (added at the end)"
+    if (-not $loadorderListed.ContainsKey($key)) { $newLoadorderLines += $name }
+}
+
+# Loose files in Overwrite load in every profile.
+$overwriteNotes = @()
+if ($allowlist -and (Test-Path -LiteralPath (Join-Path $OverwritePath "Scripts") -PathType Container)) {
+    $pex = @(Get-ChildItem -LiteralPath (Join-Path $OverwritePath "Scripts") -Recurse -File -Filter *.pex)
+    if ($pex.Count -gt 0) {
+        $overwriteNotes += "Overwrite\Scripts has $($pex.Count) scripts; Overwrite loads in every profile, so they load here too:"
+        foreach ($file in $pex) { $overwriteNotes += "    $($file.Name)" }
     }
 }
 
@@ -354,8 +594,8 @@ foreach ($entry in (Get-ModEntries $newModlistLines)) {
         continue
     }
     if (-not $targetByName.ContainsKey($entry.Name)) {
-        $state = if ($entry.Enabled) { "enabled" } else { "disabled" }
-        $added += "$($entry.Name)  ($state, $(Get-SectionLabel $entry))"
+        $label = if ($entry.Enabled) { "enabled" } else { "disabled" }
+        $added += "$($entry.Name)  ($label, $(Get-SectionLabel $entry))"
         continue
     }
     $old = $targetByName[$entry.Name]
@@ -368,22 +608,49 @@ foreach ($entry in (Get-ModEntries $newModlistLines)) {
 
 $unchanged = ((Get-TextContent $newModlistLines $mainModlist.NewLine) -ceq (Get-TextContent $targetModlist.Lines $targetModlist.NewLine))
 
+$listMax = if ($allowlist) { 40 } else { 0 }
 Write-List "RULES ($RulesPath)" $ruleReport
+if ($Test.Trim() -and $Test.Trim() -ine "none") {
+    Write-List "TEST MODS (-Test)" @($testNames | ForEach-Object { "$_  ($(Get-StateText $_), all plugins on)" })
+}
+if ($allowlist) {
+    Write-List "ENABLED FOR MISSING MASTERS" $autoReport
+    Write-List "PLUGINS OUTSIDE MODS TURNED OFF (their masters are not active)" @($looseOff.Values)
+}
 Write-List "NEW IN $TargetProfile (from $MainProfile)" $added
 Write-List "MOVED TO ANOTHER SECTION" $moved
-Write-List "WILL BE ENABLED IN $TargetProfile" $turnedOn
-Write-List "WILL BE DISABLED IN $TargetProfile" $turnedOff
+Write-List "WILL BE ENABLED IN $TargetProfile" $turnedOn $listMax
+Write-List "WILL BE DISABLED IN $TargetProfile" $turnedOff $listMax
 Write-List "DROPPED (no longer in $MainProfile)" $dropped
-Write-List "PLUGINS TURNED OFF BY RULES" $pluginsTurnedOff
+Write-List "PLUGINS TURNED OFF (compared with $MainProfile)" $pluginsTurnedOff $listMax
+Write-List "PLUGINS TURNED ON (compared with $MainProfile)" $pluginsTurnedOn
 if ($masterWarnings.Count -gt 0) {
     Write-List "WARNING: MISSING MASTERS IN $TargetProfile (add these plugins' mods to the rules)" $masterWarnings
 }
+if ($overwriteNotes.Count -gt 0) {
+    Write-List "NOTE" $overwriteNotes
+}
+$activeCount = @($newPluginLines | Where-Object { $_.StartsWith("*") }).Count
+$enabledCount = @($state.Keys | Where-Object { $state[$_] }).Count
+Write-Host "RESULT"
+Write-Host "  $enabledCount mods enabled, $activeCount plugins active in plugins.txt (plus the base game masters)."
+Write-Host ""
 Write-Host "FILES"
 Write-Host "  $TargetProfile\modlist.txt   <- $MainProfile order and states + rules$(if ($unchanged) { ' (already up to date)' })"
 Write-Host "  $TargetProfile\plugins.txt   <- $MainProfile plugins.txt + rules"
-Write-Host "  $TargetProfile\loadorder.txt <- $MainProfile loadorder.txt"
+Write-Host "  $TargetProfile\loadorder.txt <- $MainProfile loadorder.txt$(if ($newLoadorderLines.Count -ne $mainLoadorder.Lines.Count) { ' + added plugins' })"
 Write-Host "  Not touched: $MainProfile profile, $TargetProfile INIs, saves and other profile files."
 Write-Host ""
+
+if ($SaveTo) {
+    New-Item -ItemType Directory -Path $SaveTo -Force | Out-Null
+    $saveEncoding = New-Object System.Text.UTF8Encoding $false
+    [System.IO.File]::WriteAllText((Join-Path $SaveTo "modlist.txt"), (Get-TextContent $newModlistLines $mainModlist.NewLine), $saveEncoding)
+    [System.IO.File]::WriteAllText((Join-Path $SaveTo "plugins.txt"), (Get-TextContent $newPluginLines $mainPlugins.NewLine), $saveEncoding)
+    [System.IO.File]::WriteAllText((Join-Path $SaveTo "loadorder.txt"), (Get-TextContent $newLoadorderLines $mainLoadorder.NewLine), $saveEncoding)
+    Write-Host "Saved the result to $SaveTo. No profile files changed."
+    exit 0
+}
 
 if (-not $Apply) {
     Write-Host "No files changed."
@@ -411,7 +678,7 @@ if (Get-Process -Name "ModOrganizer" -ErrorAction SilentlyContinue) {
 $contents = [ordered]@{
     "modlist.txt" = Get-TextContent $newModlistLines $mainModlist.NewLine
     "plugins.txt" = Get-TextContent $newPluginLines $mainPlugins.NewLine
-    "loadorder.txt" = Get-TextContent $mainLoadorder.Lines $mainLoadorder.NewLine
+    "loadorder.txt" = Get-TextContent $newLoadorderLines $mainLoadorder.NewLine
 }
 $encoding = New-Object System.Text.UTF8Encoding $false
 $backupDir = Join-Path (Join-Path $BackupPath $TargetProfile) (Get-Date -Format "yyyy-MM-dd_HH-mm-ss")

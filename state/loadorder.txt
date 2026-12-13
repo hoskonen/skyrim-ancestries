@@ -74,9 +74,11 @@ RASS - Visual Effects.esl
 CritterSpawnMaster.esl
 WEC - Core.esp
 DisarmingTrapsIsDangerous.esl
+WinterholdDestruction.esm
 Embers XD.esm
 1SilverArmor.esl
 RMB SPID - Core Definitions.esp
+EnchantmentArtExtender.esl
 PGPatcher.esp
 unofficial fearsome fists patch.esl
 DynDOLOD.esm
@@ -84,6 +86,7 @@ SkyUI_SE.esp
 I4IconAddon.esp
 Audio Overhaul Skyrim.esp
 SMIM-SE-Merged-All.esp
+CollegeEntry.esp
 QuestsAreInSkyrimUSSEP.esp
 EnhancedLightsandFX.esp
 3DNPC - Quest Requirement Tweaks.esp
@@ -91,6 +94,7 @@ EnhancedLightsandFX.esp
 ELFX Shadows.esp
 Aspens Ablaze.esp
 Realistic Treeline.esp
+OCW_Obscure's_CollegeofWinterhold.esp
 Landscape Fixes For Grass Mods.esp
 NPCs Ain't Hachikos.esp
 Landscape and Water Fixes - Patch - LFfGM.esp
@@ -99,6 +103,7 @@ Open World Loot.esp
 The Restless Dead.esp
 MysticismMagic.esp
 HappyLittleTrees.esp
+OCW_ELFX_FEPatch.esp
 Skyrim Bridges.esp
 Parallax TXST Fixes.esp
 Embers XD.esp
@@ -112,6 +117,8 @@ Khajiit Has Tents.esp
 TerrainHelper.esp
 Fantasia Complex Parallax.esp
 Imperial Castles of Skyrim.esp
+Winterhold - Expanded Ruins - No Dungeon - ClefJ Winterhold - Patch.esp
+OCW Miscellaneous Loot Rebalance.esp
 Skyrim Tranquil Ponds.esp
 fallentreebridgesSSE.esp
 Andrealphus Jobs Overhaul - MASTER.esp
@@ -126,9 +133,13 @@ Equestrian - An SC Horses Overhaul.esp
 SC ClefJ Winterhold - AI Overhaul.esp
 Dragon Wall Wisdom.esp
 Landscape and Water Fixes - Patch - Farming.esp
+Rorikstead Wagons.esp
 AP - Missile Additional Starts.esp
 Ryn's Bleakfalls Tower.esp
 Environs - Whiterun Watchtower.esp
+CoW Entry Requirements.esp
+OCW_QaiS_FEPatch.esp
+College Of Winterhold - Quest Expansion.esp
 Rervun - Build Your Starter House.esp
 mihailhousecat.esp
 SunHelmSurvival.esp
@@ -139,6 +150,7 @@ ContrabandConfiscation.esp
 Headhunter - Bounties Redone.esp
 C.O.I.N.esp
 TreasuryExchange.esp
+Apothecary.esp
 Wounds.esp
 Stress and Fear.esp
 Scorched.esp
@@ -157,13 +169,13 @@ Echoes of Oblivion.esp
 RiverwoodBandits.esp
 BleakFallsReCovered.esp
 HeartOfTheReach.esp
+Landscape and Water Fixes - CC Fishing patch.esp
+ClefJ's Winterhold-LOS2-Patch.esp
 Riverwood Trader Is A Mess.esp
 UAEZP.esp
-Landscape and Water Fixes - CC Fishing patch.esp
 Shadows Of Sunlight - In Small Exterior World Spaces.esp
 Diverse Farmhouse Chimneys.esp
 Simplicity of Snow.esp
-LandscapeFixer.esp
 Parallax TXST Fixes - Simplicity of Snow.esp
 RaceMenu.esp
 RaceMenuPlugin.esp
@@ -213,7 +225,6 @@ CBBE.esp
 RaceMenuMorphsCBBE.esp
 Maevan2EyeBrows.esp
 Maevan2 Eye Brows for High Poly Head.esp
-ClefJ's Winterhold-LOS2-Patch.esp
 Khajiit Caravan Mules.esp
 SVMiscMCMMerged.esp
 Defeat the Dragon Cult.esp
@@ -223,10 +234,12 @@ Slays-Many-Beasts Quest Mod.esp
 Restored WR Defences - Landscape Fixes for Grass Mods Patch.esp
 Restored WR Defences - LOSII Patch.esp
 Restored WR Defences - LFfGM and SLaWF Combo Patch.esp
+WinterholdSmithyRuins.esp
 Mostly Treeless Tundra - Happy Little Trees patch.esp
 Open World Loot - RFM Patch.esp
 LoS II - Skyrim Bridges patch.esp
 Whiterun Watchtower Doesn't Start Broken - Sandbox and Fixes - Patch.esp
+Rervun - Interesting NPCs - Patch.esp
 LoS II - USSEP patch.esp
 AI Overhaul - Fishing Addon.esp
 FishermenFish.esp
@@ -240,10 +253,12 @@ Opening Scene Horse Stagger.esp
 AlternatePerspective-OSHS-Patch.esp
 Ships on the Horizon.esp
 Beneath The Bleak Falls Tower.esp
+College of Winterhold - QE ICE AIO - Patch.esp
 ClefJsWinterhold-Missives-Patch.esp
 ByTheOrderOfTheJarl.esp
 Ryn's Bleakfalls Tower - Beneath The Bleakfalls Tower - Patch.esp
 Whiterun Watchtower Navmesh Fix.esp
+Winterhold Smithy Ruins - ClefJ's Winterhold - Patch.esp
 CoMAP - KhajiitCaravans.esp
 Ivy - Whiterun Exterior Addon.esp
 Skyrim Arrow Overhaul Test.esp
@@ -251,6 +266,7 @@ Whiterun Watchtower Doesnt Start Broken - Siberpunks Cut.esp
 Restored WR Defences_AddOn - Balcony Quick Ramp.esp
 TheEyesOfBeauty.esp
 Locks Are Just Locked.esp
+WiZkiD Signs - Interesting NPC patch.esp
 The Book of Origins.esp
 imp_helm_legend.esp
 CC Open Helmets.esp
@@ -259,6 +275,7 @@ Dynamic Activation Key - Addons Collection.esp
 ELFX-Shadows-ClefJs-Winterhold-Patch.esp
 Parallax TXST Fixes - _ResourcePack.esp
 Parallax TXST Fixes - Unofficial Skyrim Special Edition Patch.esp
+LandscapeFixer.esp
 Parallax TXST Fixes - Landscape and Water Fixes.esp
 Parallax TXST Fixes - cceejsse005-cave.esp
 Parallax TXST Fixes - ccbgssse067-daedinv.esp
@@ -551,11 +568,19 @@ StreamlinedFishing.esp
 Elemental Weathers LITE - Fixes - Patch.esp
 Khajiit Caravan Mules - Equestrian LHBH Fix.esp
 Rervun-Lighting-Patch.esp
+OCW_MaMO_FEPatch.esp
+OCW_3DNPC_FEPatch.esp
+OCW_AO_FEPatch.esp
+AI Overhaul - Obscure's College of Winterhold.esp
+Fully Harvest Hanging Carcasses - Apothecary - Patch.esp
+Wounds - Apothecary - Patch.esp
+Vibrant weapons EAE.esp
 AlternatePerspective.esp
 Alternate Perspective - Gate to Sovngarde Edition.esp
 The Book of Origins - Alternate Perspective.esp
 Imperial Castles of Skyrim - Alternate Perspective patch.esp
 ELFX - Hardcore.esp
+OCW_CellSettings.esp
 RotolsMoreIcons.esp
 Scarcity SE - Less Loot Mod.esp
 Scarcity SE - 6x Loot Rarity.esp
@@ -566,15 +591,14 @@ ENB Light.esp
 Enb Light - Mysticism - Patch.esp
 Torch Mechanics Fixed - ELFX Shadows Hardcore Patch.esp
 NAT-ENB.esp
+Bashed Patch, 0.esp
 Dawnfire Reborn - Blackreach.esp
 Dawnfire Reborn - NAT3 Addon.esp
 Helios_NAT III.esp
-PG_1.esp
-Bashed Patch, 0.esp
-Synthesis.esp
-Ancestries - Conflict Resolution.esp
-DynDOLOD.esp
-Occlusion.esp
 FWMF for Fantasy Paper Maps.esp
 RW2 - Patch - FWMF for Fantasy Paper Maps.esp
-Late UAEZP-FWMF-Patch.esp
+Synthesis.esp
+Ancestries - Conflict Resolution.esp
+PG_1.esp
+DynDOLOD.esp
+Occlusion.esp

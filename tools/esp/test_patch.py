@@ -75,12 +75,12 @@ ok(len(parents) == 3 and all(not row["changes"] for row in parents), "A: parents
 
 # 2. Copy from a plugin whose master indices differ from ours (Rervun lacks Dawnguard): FormIDs remapped.
 p = Patch("Test B.esp", ix=ix)
-house = p.copy(f"{RERVUN}:000D61")
+house = p.copy(f"{RERVUN}:000D61", source=RERVUN)   # Rervun's own copy: later DynDOLOD runs override this ref
 glob = p.new("GLOB", "TestB_Global", [("FNAM", b"s"), ("FLTV", struct.pack("<f", 1.0))])
 p.new("FLST", "TestB_List", [("LNAM", b"\0" * 4, {0: "DLC1ReflexesCount"}), ("LNAM", b"\0" * 4, {0: glob})])
 path, masters = build(p, "Test B.esp")
 recs = records(path)
-src = ix.versions((RERVUN.lower(), 0xD61))[-1]
+src = next(v for v in ix.versions((RERVUN.lower(), 0xD61)) if v["plugin"].name.lower() == RERVUN.lower())
 src_subs = dict(espfile.subrecords(ix.body(src)))
 ok(masters.index("HearthFires.esm") != ix.plugin(RERVUN).masters.index("HearthFires.esm"), "B: master indices really differ")
 ok(key_at(recs[(RERVUN.lower(), 0xD61)], "NAME") == ix.resolve_local(src["plugin"], struct.unpack("<I", src_subs["NAME"])[0]),

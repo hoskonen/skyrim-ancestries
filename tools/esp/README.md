@@ -118,12 +118,17 @@ p.save(r"F:\ClaudeTemp\rervun\patch")   # .esp + .zip, then runs the check; rais
 - **FormIDs and masters:** FormIDs are kept as (plugin, object) pairs and
   written at save. The masters are the referenced plugins plus their own
   masters, in load order. The author is `hoskope`, and the ESL flag is set by
-  default.
+  default. `Patch(..., masters=["Mod A.esp", "Mod B.esp"])` adds masters no
+  record needs, so a patch that copies from one mod still sorts after every
+  mod it patches.
 - **Remapping:** copied fields are remapped where the FormID positions are
   known (`FID_SLOTS`). Other fields are copied as raw bytes, which is only
   safe when the source plugin's master indices match the patch's. Otherwise
   `save` refuses and names the fields: add them to `FID_SLOTS`, or to
-  `NO_FIDS` if they hold no FormIDs.
+  `NO_FIDS` if they hold no FormIDs. Script data (`VMAD`) is remapped for
+  records without fragments or aliases (`_vmad_fids`, registered per type,
+  currently FLOR); navmesh data (`NVNM`) and location lists (LCTN `AC*`/`LC*`)
+  are remapped too.
 - **Placed and child records** keep their group in the source (world, block,
   cell, persistent or temporary, topic). Their CELL/WRLD/DIAL parents are
   added at save from the latest plugin before the patch whose copy fits the

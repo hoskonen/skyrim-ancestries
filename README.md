@@ -31,6 +31,12 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Blanket Scarf Fixes v1.0
 - Elemental Weathers LITE - Fixes - Patch
 - Rervun Lighting - Patch
+- Rervun - Interesting NPCs - Patch
+- Winterhold Smithy Ruins - ClefJ's Winterhold - Patch
+- Winterhold - Expanded Ruins - No Dungeon - ClefJ Winterhold - Patch
+- College of Winterhold - QE ICE AIO - Patch
+- Fully Harvest Hanging Carcasses - Apothecary - Patch
+- Wounds - Apothecary - Patch
 - ClefJ's Winterhold - LOS2 - Patch
 - ClefJ's Winterhold - Cooking in Inns - Patch
 - Riverwood Trader Is A Mess - ELFX Shadows - Patch
@@ -112,6 +118,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - First Person FOV and Tween Menu Fix SKSE
 - Time Control
 - Glow Be Gone Redone
+  - Notes: `RemoveWeaponFX = false`
 - Horizon Fix
 - No Idle Vanity Camera SKSE
 - Game Settings Override
@@ -227,6 +234,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Dynamic Inventory Icon Injector
 - Dynamic Wind Framework
 - Skyrim Runtime Extender
+- Enchantment Art Extender
 
 <details>
 <summary><strong>Combat Frameworks</strong></summary>
@@ -362,6 +370,13 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Elemental Weathers LITE - Fixes - Patch
 - Khajiit Caravan Mules - Equestrian LHBH - Patch
 - Rervun Lighting - Patch
+- Rervun - Interesting NPCs - Patch
+- Winterhold Smithy Ruins - ClefJ's Winterhold - Patch
+- Winterhold - Expanded Ruins - No Dungeon - ClefJ Winterhold - Patch
+- College of Winterhold - QE ICE AIO - Patch
+  - Notes: `College of Winterhold - QE ICE AIO - Patch — merges MG01 (Quest Expansion + ICE + AIO), keeps USSEP bridge navmesh water flags`
+- Fully Harvest Hanging Carcasses - Apothecary - Patch
+- Wounds - Apothecary - Patch
 
 ## 300 Core Meshes
 
@@ -421,6 +436,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - ELFX Shadows - Official Patches Hub
 - Helios
 - Window Emittance Consistency (WEC)
+- Ancestries - Window Emittance Consistency - Additions
+  - Notes: `Rorikstead Wagons`
 ## 400 Mesh Fixes
 
 - Shadows Of Sunlight - In Small Exterior World Spaces
@@ -538,6 +555,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Rudy HQ - Nordic Ruins SE - Patch for Smoking Torches and Candles
 - Rudy HQ - Nordic Ruins SE - Ruin Levers addon SE version
 - Rudy HQ - Nordic Ruins SE - Chests addon
+- Weathered Farmhouses Retexture
 
 </details>
 
@@ -553,6 +571,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <details>
 <summary><strong>Weapon Textures</strong></summary>
 
+- ElSopa - New Enchantment Textures
 - Iron Armors and Weapons Retexture SE
 - Darker Elven Weapons - Retexture
 
@@ -642,6 +661,15 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 </details>
 
+<details>
+<summary><strong>Effects</strong></summary>
+
+- Vibrant Weapons EAE
+- Vibrant Weapons EAE - Particle Implementation
+- Vibrant Weapons - EAE Vibrant Weapon Configs
+
+</details>
+
 ## 440 Global Overhauls
 
 - Skyrim Bridges
@@ -650,6 +678,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Farmhouse Chimneys SE
 - Cooking Pots in Inns
 - Hold Border Banners
+- WiZkiD Signs
 - WiZkiD Specific Signs
 - Khajiit Has Tents
   - Comments: `Has patches fomod on the page`
@@ -670,6 +699,14 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - ClefJ's Winterhold - Missives - Patch
 - ClefJ's Winterhold - Cooking in Inns - Patch
 - ClefJ Winterhold - LOD Meshes for DynDOLOD [LODS]
+- Obscure's College of Winterhold
+- Obscure's College of Winterhold - AI Overhaul - Patch
+- Obscure's College of Winterhold - Loot Rebalancing
+- Winterhold - Expanded Ruins - Compatibility - No Dungeon
+- Winterhold Smithy Ruins
+- Improved College Entry - Questline Tweaks
+- College of Winterhold Entry Requirements
+- College of Winterhold - Quest Expansion
 
 </details>
 
@@ -695,6 +732,14 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Whiterun Watchtower Doesn't Start Broken - Siberpunk's Cut
 - Roastlawyer's Restored Whiterun Defences
 - Rervun SE - Starter Home
+
+</details>
+
+<details>
+<summary><strong>Rorikstead</strong></summary>
+
+- Rorikstead Wagons SE
+- Rorikstead Wagons - FaceGen Path Fix
 
 </details>
 
@@ -932,7 +977,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Vanilla Textures for KS Hairdos Lite
 - Orc Shaved Ponytails for Humans SE
 - SC - Hairstyles of Argonia
-- HammerHair V1.18
+- HammerHair
 - Vanilla Hair Variety Plus SE
 - Valkyr HDT-SMP Hairstyles
 - Valkyr HDT-SMP Hairstyles 02
@@ -1307,8 +1352,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 </details>
 
 <details>
-<summary><strong>Crafting</strong></summary>
+<summary><strong>Alchemy and Crafting</strong></summary>
 
+- Apothecary - An Alchemy Overhaul
 - Crafting Requires Tools Redone
 - Crafting Requires Tools - Extended
 - Hammer and Whetstone - Portable Tempering
@@ -1861,13 +1907,17 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Papyrus Debug Mode
   - Comments: `Enable for Papyrus Logs`
 - sse-earned-mastery
+- Skyrim Arrow Overhaul Test
 - GripBreaker
 - Respite
 - By The Order Of Jarl
 - Call and Deliver
-- Skyrim Arrow Overhaul Test
 - Wildlife Impact
 - Bash Proof Power Attacks
 - Beneath The Bleak Falls Tower
 - Tides Of Tamriel
+
+## 999 Under Review
+
+- Faster Lighting
 

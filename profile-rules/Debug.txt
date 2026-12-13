@@ -1,0 +1,49 @@
+# Rules for the Debug profile, applied by tools/sync-profile.ps1.
+#
+# Debug is a near-vanilla profile for testing one mod at a time. It copies the
+# Ancestries mod order and plugin order, but every mod starts disabled. The
+# rules below keep the base set; the mods to test are given with -Test (the
+# VS Code task asks for them). Mods that provide a missing master are turned
+# on automatically, and plugins outside mods (Bashed Patch, Overwrite) whose
+# masters are not active are turned off. Other needs (Papyrus Extender,
+# JContainers, MCM Helper...) are not masters: add keep: lines for them.
+#
+# Rule formats (names are matched without case):
+#   default: disabled
+#       Every mod starts disabled (allowlist profile).
+#   keep-in: <main separator> / <sub-separator> | <word>, <word>
+#       Keep the Ancestries state of mods in that section (same matching as
+#       disable-in). keep: <exact MO2 mod name> does the same for one mod.
+#   enable: <exact MO2 mod name>
+#       Turn a mod on even if it is off in Ancestries.
+#   disable-in: / disable:
+#       Turn mods off, as in CK.txt.
+
+default: disabled
+
+# Base game: Cleaned Vanilla Files. DLC and Creation Club are not MO2 mods and
+# keep their Ancestries plugin states.
+keep-in: 010 CLEANED MASTERS
+
+# SKSE essentials only; gameplay DLLs in the SKSE section stay off.
+keep: SKSE 2.2.8 Scripts
+keep: Address Library for SKSE Plugins
+keep: EngineFixes
+keep: SSE Display Tweaks
+keep: powerofthree's Tweaks
+
+# Console, logging and crash tools, with their Ancestries states.
+keep-in: 105 DEBUG TOOLS
+# Always on here, even if turned off in Ancestries: Papyrus logging (its .ini
+# turns on the Papyrus log) and SkyUI for MCMs.
+enable: Papyrus Debug Mode
+enable: SkyUI
+# Handy for quick tests; off in Ancestries:
+# enable: COC On Load
+# enable: Start On Save - Autoload Game [SKSE]
+
+# ENB runs from the game folder in every profile; keep its helper DLLs and
+# light mods so it starts cleanly. ENB Extender and Helper loads its DLLs
+# from KiLoader\Plugins, so KiLoader (in Frameworks) is needed too.
+keep-in: 120 ENB
+keep: KiLoader for Skyrim

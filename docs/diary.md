@@ -225,3 +225,35 @@
 - Added the own Rervun Lighting - Patch (Custom Patches). Synthesis has been re-run since Rervun was installed, and it now carries Rervun's landscape edits.
 - Built, but have not installed, an Azzarian camp patch for Rervun and Interesting NPCs. It moves Azzarian's safe out from under the built house to the chimney, and his campfires now disappear with the ruin.
 - Tools: added the patch builder `tools/esp/patch.py` with `esp check`, plus `esp conflicts` (how a plugin's changes meet the load order, also for mods that aren't enabled yet) and `esp near` (placed references around a spot or a plugin's objects), with the `build-patch` and `check-new-mod` skills.
+
+# 2026-12-08 - 927 listed mods
+
+- Synced the Ancestries profile and updated the README: added Obscure's College of Winterhold and its AI Overhaul patch (Winterhold), along with its bundled compatibility patches (ELFX, MaMO, 3DNPC and others) and CellSettings plugin. Six related optional mods are installed but disabled (Winterhold Smithy Ruins, Expanded Ruins No Dungeon, College Quest Expansion, NPC Stuck in Staircase Fix, Loot Rebalancing, Improved College Entry tweaks). Also added WiZkiD Signs (Global Overhauls, with its Interesting NPCs patch).
+- Installed the own Rervun - Interesting NPCs - Patch (Custom Patches), the Azzarian camp patch built on 2026-12-07.
+
+# 2026-12-13 - 949 listed mods
+
+- Winterhold (College): added College of Winterhold - Quest Expansion, College of Winterhold Entry Requirements, Improved College Entry - Questline Tweaks, Winterhold Smithy Ruins, Winterhold - Expanded Ruins - Compatibility - No Dungeon and Obscure's College of Winterhold - Loot Rebalancing, which were installed but disabled on 2026-12-08.
+- Added the new Rorikstead subsection: Rorikstead Wagons SE and the own Rorikstead Wagons - FaceGen Path Fix.
+- Added Apothecary - An Alchemy Overhaul. The Crafting subsection is renamed Alchemy and Crafting.
+- Weapon effects:
+  - added Enchantment Art Extender (Frameworks), plus Vibrant Weapons EAE, its Particle Implementation and the official EAE Vibrant Weapon Configs in a new Effects subsection (Core Textures);
+  - added ElSopa - New Enchantment Textures (Weapon Textures) with the blank option, to hide the vanilla enchantment glow;
+  - Glow Be Gone Redone now has `RemoveWeaponFX = false` so that Vibrant's effects show.
+  - Vibrant's own configs are in the old EAE 2 format, which EAE 3.0.4 ignores; the effects work with the EAE 3 configs (confirmed in game and in the EAE log).
+- Added Weathered Farmhouses Retexture (Architecture); WiZkiD Parallax Farmhouses is installed but disabled.
+- Faster Lighting is under review (999 Under Review).
+- Renamed: HammerHair V1.18 → HammerHair, Responsive Grounds is now tagged [FOMOD].
+- Removed Ultimate Automated Encounter Zones Patcher - Hard, HFs - Whiterun bridges REDONE and Helgen Cabin - No Loading Screen Starter Home, all of which were disabled.
+- Custom patches (210):
+  - Winterhold Smithy Ruins - ClefJ's Winterhold - Patch;
+  - Winterhold - Expanded Ruins - No Dungeon - ClefJ Winterhold - Patch;
+  - College of Winterhold - QE ICE AIO - Patch (MG01 merge);
+  - Fully Harvest Hanging Carcasses - Apothecary - Patch;
+  - Wounds - Apothecary - Patch.
+- Added the own Ancestries - Window Emittance Consistency - Additions (Lighting): an XEMI Utility JSON for windows WEC misses. It starts with the Rorikstead Wagons farmhouse.
+- Generated outputs: FWMF for Fantasy Paper Maps and its RW2 patch now load in LOOT's Paper Maps group, before the Dynamic Patches / Late Fixes / Dynamic LOD groups. They used to load last and wiped Occlusion, DynDOLOD and encounter-zone worldspace data. With that fixed, Late UAEZP-FWMF-Patch is retired.
+  - Rebuilt in this order: Landscape Fixer → PGPatcher → Bashed Patch → Synthesis → TexGen → DynDOLOD.
+- Tools:
+  - added the Debug profile to `tools/sync-profile.ps1` (`profile-rules/Debug.txt`: everything off except the base set, with test mods and their masters enabled by `-Test`);
+  - added `tools/toggle-outputs.ps1` with VS Code tasks to turn the generated outputs off before running patchers and on again to play.

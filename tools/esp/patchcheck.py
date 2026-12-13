@@ -108,8 +108,8 @@ def check(ix, path):
                 continue
             for o in slot_offsets(slots, d):
                 w = struct.unpack_from("<I", d, o)[0]
-                if not w:
-                    continue
+                if not w or w < 0x800:
+                    continue   # null, or a hard-coded engine form (PlayerRef 000014 etc.) not stored in Skyrim.esm
                 if w >> 24 > len(hdr.masters):
                     errors.append(f"{label}: {sig} FormID {w:08X} has no master at index {w >> 24:02X}")
                 elif not exists(ix.resolve_local(me, w)):

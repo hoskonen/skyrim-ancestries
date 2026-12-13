@@ -191,7 +191,14 @@ generated output folder (source).
 Sync") rebuilds a sub-profile one way from the main `Ancestries` profile: same
 mod order, enabled states and plugin order, then the rules in
 `profile-rules/<Profile>.txt` (CK: disable SMP/HDT mods under
-`700 CHARACTER / Hair`). It writes only that profile's `modlist.txt`,
+`700 CHARACTER / Hair`). The `Debug` profile (tasks "Preview/Apply Debug
+Profile Sync") is an allowlist: `default: disabled`, then keep rules for the
+base set (cleaned masters, SKSE essentials, debug tools, ENB). The task asks
+for the mods to test (`-Test`), and the mods that provide their missing
+masters are turned on automatically. Plugins outside mods (Bashed Patch,
+Overwrite) whose masters are not active are turned off. Non-master needs
+(Papyrus Extender, JContainers...) need `keep:` lines. `-SaveTo <folder>`
+writes the result elsewhere for checking. It writes only that profile's `modlist.txt`,
 `plugins.txt` and `loadorder.txt`, never the main profile. Apply refuses while
 MO2 is running, asks first, and backs up to
 `F:\Modding\Skyrim\Ancestries\profile-sync-backups\<Profile>\<timestamp>`.
@@ -226,6 +233,16 @@ Use `tools/toggle-dyndolod-patches.ps1` to toggle `Synthesis.esp` and
 `Bashed Patch, 0.esp` together between their normal names and MO2's
 `.mohidden` names before and after DynDOLOD generation. Mixed or missing states
 must block the toggle without changing either plugin.
+
+`tools/toggle-outputs.ps1` (tasks "Disable Generated Outputs (before
+patchers)" / "Enable Generated Outputs (to play)") turns the generated output
+mods off and on in the Ancestries profile: `Landscape Fixer [O]`,
+`TreeLODGen Output [O]`, `PGPatcher Output [O]`, `TexGen Output - Baseline v1`
+and `DynDOLOD Output - Baseline v1` (list at the top of the script). Off removes
+their plugins from `plugins.txt`/`loadorder.txt` and saves each one's position
+to `profile-sync-backups\output-toggle\Ancestries-plugin-positions.json`; On
+puts them back there, active. It refuses while MO2 runs, asks first and backs
+up the three files. The user runs it; run it only when asked.
 
 Use `tools/copy-autoseq-output.ps1` for AutoSEQ output. Preview checks for the
 exact `AutoSEQ Output.zip` in the `AutoSEQ` mod. Apply validates and extracts

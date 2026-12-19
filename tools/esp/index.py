@@ -139,6 +139,18 @@ class Index:
             raise NotFound(f"plugin is not active in profile {self.profile}: {name}")
         return p
 
+    def add_file(self, path):
+        """Add a plugin file that isn't enabled, at the end of the load order. For this run only: never committed."""
+        hdr = espfile.Header(path)
+        p = FilePlugin(path, hdr, len(self.order))
+        if p.name in self.plugins:
+            raise NotFound(f"{p.display} is already active; use its name")
+        p.loid = "(not active) "
+        self._light[p.name] = p.light
+        self._index_one(p.name, p.display, path, None, os.stat(path), hdr)
+        self.plugins[p.name] = p
+        return p
+
     def resolve_local(self, plugin, fid):
         """Plugin-local FormID -> (owner, obj) key."""
         return self._owner(fid, [m.lower() for m in plugin.masters], plugin.name)

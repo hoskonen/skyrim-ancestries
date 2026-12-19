@@ -33,7 +33,8 @@ A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
   before it. `LOST in winner` lists a plugin's own changes that the winning
   copy does not carry. Copies identical to the original are marked ITM. For CELL and
   WRLD records that is normal: a plugin carries them so it can hold its refs.
-- `dump` prints the subrecords of the winning copy (or `-p` a given plugin's).
+- `dump` prints the subrecords of the winning copy (or `-p` a given plugin's; a path
+  works for a plugin that isn't enabled).
   4-byte values and arrays that point at existing records are shown with their
   type and EditorID. Float-looking arrays are shown as floats.
 - `find` searches EditorIDs (substring, case-insensitive), optionally by type.
@@ -58,6 +59,9 @@ A record can be given as `Plugin.esp:01ABCD`, a load-order FormID (`000D907C`,
 - `conflicts` shows how one plugin's changes meet the rest of the load order.
   It takes an active plugin, or a file that isn't enabled yet; `--after X`
   places that file after X, and the default is the end of the load order.
+  A file with an active plugin's name but in another folder (a new version
+  installed next to the old one) takes the active copy's place, so its
+  result can be compared with the active version's.
   - **Per changed field**, compared with the copy loading just before the plugin:
     - `reverts X`: puts back the original value over X's change;
     - `replaces X`: X changed the field too, and this plugin sets another value;

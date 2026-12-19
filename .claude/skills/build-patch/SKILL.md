@@ -7,8 +7,10 @@ description: Build a small Skyrim patch plugin (usually ESL) for the Ancestries 
 
 Patches are built by a short script on top of `tools/esp/patch.py` and
 validated by `esp check` (see `tools/esp/README.md`). Never write plugin bytes
-by hand, and never write into the MO2 mods folder, profile or Overwrite. The
-builder refuses those folders, and the guard hook blocks them.
+by hand, and never build into the MO2 mods folder, profile or Overwrite; the
+builder refuses those folders. If the user asks to update an installed patch in
+place, run `python tools/mods/modedit.py backup "<mod>"` first, then copy the
+built file over.
 
 ## 1. Pin down the change
 
@@ -83,7 +85,8 @@ the refusal.
   afterwards: Synthesis, the Bashed Patch, or DynDOLOD for placed
   references with LOD.
 - Say what is not tested in game, and how to test it. When console commands
-  help, give load-order FormIDs (`esp who` prints them).
+  help, give load-order FormIDs (`esp who` prints them). Add these tests to
+  `docs/testing.md` (see the `testing` skill).
 - Offer a one-line `[PATCH]` comment for the README, but don't edit the
   README or diary unless asked.
 - Save a memory note: what the patch does, its build script path, and

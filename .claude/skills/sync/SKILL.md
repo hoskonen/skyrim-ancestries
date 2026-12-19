@@ -6,7 +6,7 @@ description: Sync (update) the Ancestries documentation with the live MO2 setup 
 # Sync the README with MO2
 
 MO2 is always right. This workflow only edits the repository's documentation
-(`README.md`, `docs/diary.md`, `state/*` via the script). Never touch mods,
+(`README.md`, `docs/diary.md`, `docs/testing.md`, `state/*` via the script). Never touch mods,
 plugins, the profile or MO2 settings, and do not commit.
 
 Run shell commands with the Bash tool, using exactly the command lines shown
@@ -45,6 +45,10 @@ inline code, `[O]` handling):
   tag-only comment such as `[PATCH]` gets no comment line.
 - Edit with the Edit tool so the CRLF line endings stay as they are. Don't
   rewrite the whole file.
+
+The "To Be Tested" block near the top is generated from `docs/testing.md`; don't
+edit it by hand. If an enabled or disabled mod makes a `Waiting for` line or a
+test out of date, mention it in the report.
 
 Re-run `check-readme.ps1` until it prints "README matches the synchronized
 MO2 snapshot." Don't stop with differences left. If one can't be resolved

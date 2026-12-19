@@ -124,7 +124,9 @@ Keep it short:
 - the real conflicts, each with its evidence and judgement;
 - what the user does in MO2, in order;
 - what to regenerate;
-- what wasn't verified (in game, inside BSAs, Nexus notes not read).
+- what wasn't verified (in game, inside BSAs, Nexus notes not read). If
+  something needs an in-game check, add it to `docs/testing.md` (see the
+  `testing` skill).
 
 Save a memory note for a non-trivial mod: the verdict, the order, patches,
 and the scripts used. Update the README only when the user asks for a sync.

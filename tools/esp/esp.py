@@ -187,7 +187,83 @@ def describe_fid(ix, plugin, word):
     return f"{w['type']} {w['edid'] or ''} [{ix.label(key)}]".replace("  ", " ")
 
 
+VMAD_TYPES = {1: "Object", 2: "String", 3: "Int", 4: "Float", 5: "Bool",
+              11: "Object[]", 12: "String[]", 13: "Int[]", 14: "Float[]", 15: "Bool[]"}
+
+
+def vmad_scripts(ix, plugin, d):
+    """The scripts of a VMAD and their filled properties: [(script, [(name, type, value text)])].
+    Reads the script section only; quest fragments and aliases after it are not decoded."""
+    ver, fmt, nscripts = struct.unpack_from("<hhH", d, 0)
+    o, out = 6, []
+
+    def string(o):
+        n, = struct.unpack_from("<H", d, o)
+        return d[o + 2:o + 2 + n].decode("cp1252", "replace"), o + 2 + n
+
+    def obj(o):
+        fid, = struct.unpack_from("<I", d, o + 4 if fmt == 2 else o)
+        if fid == 0:
+            return "None", o + 8
+        return describe_fid(ix, plugin, fid) or f"{fid:08X} (not found)", o + 8
+
+    scalar = {3: ("<i", 4), 4: ("<f", 4), 5: ("<?", 1)}
+    for _ in range(nscripts):
+        name, o = string(o)
+        if ver >= 4:
+            o += 1
+        nprops, = struct.unpack_from("<H", d, o)
+        o += 2
+        props = []
+        for _ in range(nprops):
+            pname, o = string(o)
+            ptype = d[o]
+            o += 2 if ver >= 4 else 1
+            if ptype == 1:
+                val, o = obj(o)
+            elif ptype == 2:
+                val, o = string(o)
+                val = repr(val)
+            elif ptype in scalar:
+                fmt_, n = scalar[ptype]
+                val, = struct.unpack_from(fmt_, d, o)
+                o += n
+            elif ptype in (11, 12, 13, 14, 15):
+                cnt, = struct.unpack_from("<I", d, o)
+                o += 4
+                items = []
+                for _ in range(cnt):
+                    if ptype == 11:
+                        v, o = obj(o)
+                    elif ptype == 12:
+                        v, o = string(o)
+                    else:
+                        f_, n = scalar[ptype - 10]
+                        v, = struct.unpack_from(f_, d, o)
+                        o += n
+                    items.append(str(v))
+                val = "[" + ", ".join(items) + "]"
+            else:
+                props.append((pname, f"type {ptype}", "(not decoded; rest of VMAD skipped)"))
+                out.append((name, props))
+                return out
+            props.append((pname, VMAD_TYPES[ptype], val))
+        out.append((name, props))
+    return out
+
+
 def preview(ix, plugin, sig, d):
+    if sig == "VMAD" and len(d) >= 6:
+        try:
+            scripts = vmad_scripts(ix, plugin, d)
+        except (struct.error, IndexError):
+            scripts = None
+        if scripts is not None:
+            lines = []
+            for name, props in scripts:
+                lines.append(f"script {name} ({len(props)} properties filled)")
+                lines += [f"    {p} ({t}) = {v}" for p, t, v in props]
+            return "\n        ".join(lines)
     if plugin.localized and sig in LSTRING_SIGS and len(d) == 4:
         return f"localized string id {struct.unpack('<I', d)[0]}"
     if _is_text(d):
@@ -214,7 +290,9 @@ def preview(ix, plugin, sig, d):
 
 def cmd_dump(ix, args):
     results = []
-    for key in need_keys(ix, args.record):
+    if args.plugin and os.path.isfile(args.plugin):
+        args.plugin = ix.add_file(args.plugin).name
+    for key in [k for r in args.record for k in need_keys(ix, r)]:
         vers = ix.versions(key)
         if args.plugin:
             vers = [v for v in vers if v["plugin"].name == args.plugin.lower()]
@@ -337,8 +415,8 @@ def main():
     sp.add_argument("record")
     sp.add_argument("--mods", action="store_true", help="also show the MO2 mod providing each plugin")
     sp = add("dump", cmd_dump, help="show a record's subrecords")
-    sp.add_argument("record")
-    sp.add_argument("-p", "--plugin", help="show this plugin's version instead of the winner")
+    sp.add_argument("record", nargs="+")
+    sp.add_argument("-p", "--plugin", help="show this plugin's version instead of the winner; also a path to a file that isn't enabled")
     sp = add("find", cmd_find, help="search EditorIDs")
     sp.add_argument("text")
     sp.add_argument("-t", "--type", help="record type, e.g. PERK")

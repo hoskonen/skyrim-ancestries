@@ -142,7 +142,7 @@ function Get-PlainNoteParagraphs {
     $paragraphs = @()
     $matches = [regex]::Matches(
         $text,
-        '<(?:p|pre)\b[^>]*>(.*?)</(?:p|pre)>',
+        '<(?:p|pre|li)\b[^>]*>(.*?)</(?:p|pre|li)>',
         [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor
             [System.Text.RegularExpressions.RegexOptions]::Singleline
     )
@@ -231,7 +231,7 @@ if (Test-Path -LiteralPath $statusMetaPath) {
     $paragraphs = @()
     $matches = [regex]::Matches(
         $html,
-        '<p\b[^>]*>(.*?)</p>',
+        '<(?:p|li)\b[^>]*>(.*?)</(?:p|li)>',
         [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor
             [System.Text.RegularExpressions.RegexOptions]::Singleline
     )
@@ -412,6 +412,126 @@ if ($overviewStart -ge 0 -and $overviewEnd -ge $overviewStart) {
     }
 }
 
+# "To Be Tested": one line per test in docs/testing.md ("## Place", "### Test",
+# "- Status:", "- Waiting for:"), followed by the MO2 notes under [TEST].
+$testingReadme = @(
+    "<!-- testing:start -->",
+    "## To Be Tested",
+    ""
+)
+$testingPath = "$repo\docs\testing.md"
+$tests = @()
+
+if (Test-Path -LiteralPath $testingPath) {
+    $place = ""
+    $test = $null
+    $slugCounts = @{}
+
+    foreach ($line in (Get-Content -LiteralPath $testingPath -Encoding UTF8)) {
+        if ($line -match '^(#{1,6})\s+(.+?)\s*$') {
+            $level = $Matches[1].Length
+            $heading = $Matches[2]
+
+            # Same anchor as GitHub and VS Code: repeated headings get -1, -2...
+            $slug = ($heading.ToLowerInvariant() -replace '[^\p{L}\p{N}_\- ]', '') -replace ' ', '-'
+
+            if ($slugCounts.ContainsKey($slug)) {
+                $slugCounts[$slug]++
+                $slug = "$slug-$($slugCounts[$slug])"
+            } else {
+                $slugCounts[$slug] = 0
+            }
+
+            $test = $null
+
+            if ($level -eq 2) {
+                $place = $heading
+            } elseif ($level -eq 3) {
+                $test = @{ Place = $place; Title = $heading; Slug = $slug; Status = ""; Waiting = "" }
+                $tests += $test
+            }
+        } elseif ($test -and $line -match '^- Status:\s*(.+?)\s*$') {
+            $test.Status = $Matches[1]
+        } elseif ($test -and $line -match '^- Waiting for:\s*(.+?)\s*$') {
+            $test.Waiting = $Matches[1]
+        }
+    }
+}
+
+if ($tests.Count -gt 0) {
+    $testingReadme += "Steps and expected results: [docs/testing.md](docs/testing.md)."
+    $testingReadme += ""
+
+    foreach ($test in $tests) {
+        $item = "- $($test.Place): [$($test.Title)](docs/testing.md#$($test.Slug))"
+
+        if ($test.Status -and $test.Status -ne "Open") {
+            $item += " - **$($test.Status)**"
+        }
+
+        if ($test.Waiting) {
+            $item += " - waiting for: $($test.Waiting)"
+        }
+
+        $testingReadme += $item
+    }
+
+    $testingReadme += ""
+}
+
+if ($status["[TEST]"].Count -gt 0) {
+    $testingReadme += "### From the MO2 notes"
+    $testingReadme += ""
+
+    foreach ($item in $status["[TEST]"]) {
+        $testingReadme += Get-StatusListItem $item
+    }
+
+    $testingReadme += ""
+} elseif ($tests.Count -eq 0) {
+    $testingReadme += "Nothing to test."
+    $testingReadme += ""
+}
+
+$testingReadme += "<!-- testing:end -->"
+
+$start = [Array]::IndexOf($readme, "<!-- testing:start -->")
+$end = [Array]::IndexOf($readme, "<!-- testing:end -->")
+
+if ($start -ge 0 -and $end -ge $start) {
+    $after = @()
+
+    if ($end -lt ($readme.Count - 1)) {
+        $after = @($readme[($end + 1)..($readme.Count - 1)])
+    }
+} else {
+    # First run: put the block above the mod-development block.
+    $start = [Array]::IndexOf($readme, "<!-- mod-development:start -->")
+
+    if ($start -lt 0) {
+        $start = [Math]::Min(6, $readme.Count)
+    }
+
+    $after = @("")
+
+    if ($start -lt $readme.Count) {
+        $after += @($readme[$start..($readme.Count - 1)])
+    }
+}
+
+$before = @()
+
+if ($start -gt 0) {
+    $before = @($readme[0..($start - 1)])
+}
+
+$readme = $before + $testingReadme + $after
+
+# [TEST] notes are listed in the testing block above.
+$statusReadmeCategories = @($statusCategories | Where-Object {
+    $_ -ne "[TEST]" -and $status[$_].Count -gt 0
+})
+
 $statusReadme = @(
     "<!-- project-status:start -->",
     "## Project Status",
@@ -419,18 +539,13 @@ $statusReadme = @(
 )
 $statusNames = @{
     "[CRITICAL]" = "Critical"
-    "[TEST]" = "Testing"
     "[BROKEN]" = "Broken"
     "[TODO]" = "Todo"
     "[NOTE]" = "Notes"
 }
 
-if ($hasStatus) {
-    foreach ($category in $statusCategories) {
-        if ($status[$category].Count -eq 0) {
-            continue
-        }
-
+if ($statusReadmeCategories.Count -gt 0) {
+    foreach ($category in $statusReadmeCategories) {
         $statusReadme += "### $($statusNames[$category])"
         $statusReadme += ""
 

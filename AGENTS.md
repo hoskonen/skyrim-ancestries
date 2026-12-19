@@ -17,6 +17,7 @@ Maintain:
 
 - `README.md` — repository front page and human-readable overview of the installed mod list.
 - `docs/diary.md` — chronological record of changes, testing and observations.
+- `docs/testing.md` — in-game tests still to do, grouped by place. Passed tests move to the diary.
 
 When I tell you that I installed, removed, configured or tested something,
 update the appropriate documentation.
@@ -161,8 +162,17 @@ around a reference, a point or a plugin's objects in the world (`near`). See
 
 Patch plugins are built with `tools/esp/patch.py`, from a short script in
 `F:\ClaudeTemp\<topic>\`, and validated with `esp.py check`. Don't write
-plugin bytes by hand. The output is a zip the user installs; never write into
-the mods folder or the profile. The `build-patch` skill is the workflow.
+plugin bytes by hand. The output is a zip the user installs. The `build-patch`
+skill is the workflow.
+
+`tools/mods/modedit.py` backs up a mod before its files are edited in place
+(required), compares and restores backups, and sets the comment or source URL
+in `meta.ini` (no backup needed). Never write to the profile. See
+`tools/mods/README.md`.
+
+`tools/fps` shows what the SKSE plugins cost: a static scan for per-frame
+hooks, and a CPU recording of the running game that the user starts as
+administrator. See `tools/fps/README.md`.
 
 `tools/logs/logs.py` (Python, read-only) summarises the game's logs: the last
 session (`recent`), Crash Logger crash logs (`crash`), Papyrus errors grouped
@@ -171,8 +181,8 @@ FormIDs it finds are matched to MO2 mods and records through `tools/esp`. See
 `tools/logs/README.md`. The `diagnose-crash` skill is the workflow built on it.
 
 `tools/hooks/guard_paths.py` is a Claude Code hook, registered in the user's
-Claude settings, that blocks writes into the MO2 mods folder and main profile
-and asks before writes on C:. See `tools/hooks/README.md`; run its test after
+Claude settings, that blocks writes into the main MO2 profile and into mods
+without a fresh backup, and asks before writes on C:. See `tools/hooks/README.md`; run its test after
 changing it.
 
 `tools/check-readme.ps1` (VS Code task "Check README") is read-only. It
@@ -252,6 +262,13 @@ successful extraction and replacement.
 
 ## Testing and issue tracking
 
+`docs/testing.md` lists the in-game tests still to do; the `testing` skill
+describes its format. Whenever a patch or fix is handed over, add its tests
+there. When I report a result, move a passed test to the diary and mark a
+failed one as failed. During sync, the script rebuilds the managed
+"To Be Tested" block near the top of `README.md` from this file and from the
+MO2 `[TEST]` notes below; do not edit the block by hand.
+
 `Skyrim Ancestries - Testing & Issues` is a special MO2 placeholder mod used
 for project status tracking. It is not a gameplay mod.
 Do not list it as a normal README mod or include it in the listed mod count.
@@ -272,7 +289,8 @@ to `state/project-status.md`.
 Empty status categories are omitted from `state/project-status.md`. If all five
 categories are empty, write `No active project status entries.` The sync process
 also regenerates a managed project-status block near the top of `README.md` with
-readable headings for populated categories, so removed MO2 status entries do not
+readable headings for populated categories (`[TEST]` entries go to the
+"To Be Tested" block instead), so removed MO2 status entries do not
 remain stale.
 
 Do not invent, reclassify, resolve or remove entries unless explicitly asked.

@@ -31,6 +31,25 @@ keep: Address Library for SKSE Plugins
 keep: EngineFixes
 keep: SSE Display Tweaks
 keep: powerofthree's Tweaks
+keep: Stay At The System Page NG
+# ModEx: item/actor/object browser for spawning test items (self-contained DLL).
+keep: Modex - A Mod Explorer Menu (AddItemMenu)
+
+# Shared script libraries. They aren't plugin masters, so they are not turned on
+# automatically, but many mods need them (Alternate Perspective uses JContainers).
+keep: JContainers SE [SKSE]
+keep: powerofthree's Papyrus Extender
+keep: PapyrusUtil SE - Modders Scripting Utility Functions
+keep: MCM Helper
+
+# Controls as in Ancestries: Kontrol keymap, media/Alt-Tab key fixes, automatic
+# keyboard/gamepad switching.
+keep-in: 200 PATCHES & FIXES / Controller and Keyboard
+keep-in: 100 SKSE / Controller Related
+
+# Alternate start, so a new test character skips Helgen. Its addons and patches
+# stay off; add them with -Test when needed.
+keep: Alternate Perspective - Alternate Start
 
 # Console, logging and crash tools, with their Ancestries states.
 keep-in: 105 DEBUG TOOLS
@@ -38,6 +57,8 @@ keep-in: 105 DEBUG TOOLS
 # turns on the Papyrus log) and SkyUI for MCMs.
 enable: Papyrus Debug Mode
 enable: SkyUI
+# MCM Unlocked lifts SkyUI's MCM limit; Ancestries saves carry its MCM data.
+enable: MCM Unlocked [SKSE]
 # Handy for quick tests; off in Ancestries:
 # enable: COC On Load
 # enable: Start On Save - Autoload Game [SKSE]

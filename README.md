@@ -4,6 +4,36 @@ Lightweight documentation workspace for the Ancestries Skyrim mod list.
 
 The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is the synchronized MO2 snapshot; do not maintain it by hand.
 
+<!-- testing:start -->
+## To Be Tested
+
+Steps and expected results: [docs/testing.md](docs/testing.md).
+
+- Riften: [Ratway Vaults door](docs/testing.md#ratway-vaults-door)
+- Windhelm: [Palace of the Kings door](docs/testing.md#palace-of-the-kings-door)
+- Windhelm: [Yngol Barrow entrance](docs/testing.md#yngol-barrow-entrance)
+- Dawnstar: [The Last Bite shack terrain](docs/testing.md#the-last-bite-shack-terrain) - waiting for: Synthesis rerun (the current output removes the shack's terrain)
+- Winterhold: [College entry quest (First Lessons)](docs/testing.md#college-entry-quest-first-lessons)
+- Rorikstead: [Wagon camp faces](docs/testing.md#wagon-camp-faces) - **Maybe tested**
+- Whiterun: [Rervun starter home and Azzarian's safe](docs/testing.md#rervun-starter-home-and-azzarians-safe) - **Maybe tested**
+- Whiterun: [Grass LOD brightness](docs/testing.md#grass-lod-brightness) - waiting for: new `ComplexGrassBrightness` values and a DynDOLOD rerun
+- Solstheim: [Elynea and Milore sell disease medicines](docs/testing.md#elynea-and-milore-sell-disease-medicines)
+- Anywhere: [Cyrodiil wolf skinning and carrying](docs/testing.md#cyrodiil-wolf-skinning-and-carrying)
+- Anywhere: [Forsworn skinchanger transformation](docs/testing.md#forsworn-skinchanger-transformation)
+- Anywhere: [Trapdoor in Ariele's Cabin](docs/testing.md#trapdoor-in-arieles-cabin)
+- Anywhere: [Potion of Cure Disease](docs/testing.md#potion-of-cure-disease)
+- Anywhere: [Draugr after the disease patch](docs/testing.md#draugr-after-the-disease-patch)
+- Anywhere: [Arkay's rite at stage 5](docs/testing.md#arkays-rite-at-stage-5)
+- Anywhere: [Soul gem offering on the main character](docs/testing.md#soul-gem-offering-on-the-main-character)
+- Anywhere: [Wisp Wrappings effect with duration 0](docs/testing.md#wisp-wrappings-effect-with-duration-0)
+- Anywhere: [Fishing rod picker and fishing anywhere](docs/testing.md#fishing-rod-picker-and-fishing-anywhere) - **Maybe tested**
+- Anywhere: [Khajiit caravan mules](docs/testing.md#khajiit-caravan-mules) - **Maybe tested**
+- Anywhere: [Goldenhills planters](docs/testing.md#goldenhills-planters)
+- Anywhere: [Player Name Randomizer button](docs/testing.md#player-name-randomizer-button) - **Maybe tested**
+- Anywhere: [SunHelm effects with Open Papyrus](docs/testing.md#sunhelm-effects-with-open-papyrus)
+
+<!-- testing:end -->
+
 <!-- mod-development:start -->
 ## Being Developed
 
@@ -37,6 +67,11 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - College of Winterhold - QE ICE AIO - Patch
 - Fully Harvest Hanging Carcasses - Apothecary - Patch
 - Wounds - Apothecary - Patch
+- Diseased Remastered - The Restless Dead - Patch
+- Diseased Remastered - Apothecary - Patch
+- Diseased Remastered - ARBR - Patch
+- Navigator - Landscape and Water Fixes - Patch
+- Navigator - 3DNPC More Immersive Edition - Patch
 - ClefJ's Winterhold - LOS2 - Patch
 - ClefJ's Winterhold - Cooking in Inns - Patch
 - Riverwood Trader Is A Mess - ELFX Shadows - Patch
@@ -47,6 +82,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Alchemy Requires Bottles Redux - Empty Potion - Patch
 - Immersive World Encounters - USSEP - Patch
 - Poisonous Bear Traps - Improved Traps - Patch
+- Diseased Remastered and Extended SSE - Diseases System Overhaul - Script Fixes
+- Diseased Remastered and Extended SSE - Diseases System Overhaul - Hoskopes Hardcore - Patch
 - Open World Loot - ARBR - Patch
 - Audio Overhaul - Crackling Fire - Patch
 
@@ -104,7 +141,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Terrain Helper
 - Stay At The System Page NG
 - XEMI Utility
-- Papyrus Tweaks NG
 - Smooth Terrain
 - Auto Parallax
 - Actor Value Generator
@@ -138,7 +174,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Faster Objects
 - Responsive Grounds
 - Notification Tweaks
-- Skyrim Reversed-Z
+- Responsive Foliage
 
 <details>
 <summary><strong>Controller Related</strong></summary>
@@ -235,6 +271,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Dynamic Wind Framework
 - Skyrim Runtime Extender
 - Enchantment Art Extender
+- Open Papyrus
 
 <details>
 <summary><strong>Combat Frameworks</strong></summary>
@@ -282,7 +319,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Sprint Stuttering Fix
 - Bug Fixes SSE
 - Actor Limit Fix
-- GC Bug Fix
 - Water Collision Crash Fix NG
 - Draw Fix - Move Equip Animation Fix
 - Hunters Not Bandits
@@ -322,6 +358,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Unaggressive Dragon Priests Fix
 - CSF Global Perk Req Fix
 - True Collision Damage and True Fall Damage
+- Navigator - Navmesh Fixes
 
 <details>
 <summary><strong>First Person Fixes</strong></summary>
@@ -377,6 +414,11 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
   - Notes: `College of Winterhold - QE ICE AIO - Patch — merges MG01 (Quest Expansion + ICE + AIO), keeps USSEP bridge navmesh water flags`
 - Fully Harvest Hanging Carcasses - Apothecary - Patch
 - Wounds - Apothecary - Patch
+- Diseased Remastered - The Restless Dead - Patch
+- Diseased Remastered - Apothecary - Patch
+- Diseased Remastered - ARBR - Patch
+- Navigator - Landscape and Water Fixes - Patch
+- Navigator - 3DNPC More Immersive Edition - Patch
 
 ## 300 Core Meshes
 
@@ -390,6 +432,11 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - The Restless Dead - Believable Weapons Patch
 - TS - Silver Hand Lore Overhaul
   - Comments: `Has Lawbringer Patch`
+- Centurions Say Stop
+  - Notes:
+    - `The Avanchnzel boss centurion (Skyrim.esm 00044636) doesn't carry USSEP's Location Reference (XLRL = AvanchnzelLocation 00018EE5), so the boss loses its location link. Forwarding that one field would fix it.`
+    - `In CenturionHadEnoughScript, the centurion is turned into the statue 5 seconds after OnCellAttach. If the ambush fires within those 5 seconds (OnActivate runs while doOnce is still False), the centurion wakes up normally, and then OnUpdate disables it and swaps the statue back in mid-fight. Checking whether it's already awake in OnUpdate (for example IsInCombat() or a flag set in OnActivate) would prevent that.`
+- Forsworn Skinchangers
 
 <details>
 <summary><strong>Ghosts</strong></summary>
@@ -505,6 +552,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - ERM - Complex Material Textures Collection - Textures
 - Vanaheimr Mountains - MM - Complex Material
 - Rudy HQ - Standing Stones SE
+- Gleaming Glaciers - High Quality Glacier Meshes Textures and LOD
+- Gleaming Glaciers - Desaturated Textures
 
 </details>
 
@@ -832,6 +881,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - STB Widgets
 - SkyLine - Startup Progress for Skyrim
 - Player Name Randomizer - Show in UI Vanilla - Race Condition Fix
+- Tamriel Illuminated
 
 </details>
 
@@ -851,6 +901,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Use or Take SKSE
   - Comments: `Eating herbs disabled to remove Eat from mead barrels`
 - FavoriteWheel
+- Simplicity of Seeding - Better Hearthfires and Farming CC - Planter Scripts
 
 </details>
 
@@ -860,7 +911,6 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Modex - A Mod Explorer Menu (AddItemMenu)
 - Photo Mode
 - MCM Memory - Settings Backup and Restore
-- Clean Loading Transitions
 - Show Player In Inventory
 - Convenient Reading UI - SE
 - Hud NG
@@ -1152,17 +1202,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <summary><strong>Dismemberment & Gore</strong></summary>
 
 - Next-Gen Decapitations
-- Dismembering Framework
 - Sanguine Symphony
-
-</details>
-
-<details>
-<summary><strong>Dismemberment Assets</strong></summary>
-
-- DF - Official Humanoid Asset Pack
-- DF - Official Creature Asset Pack
-- DF - Creatures by Xtudo - Mihails Cydoriil Wolves Fluffy
 
 </details>
 
@@ -1219,6 +1259,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - SV Mods Menu SE - Crimes Spells and Followers
   - Comments: `Includes Skyrim Souls Fix`
 - Simple Taxes SE
+- Dynamic Mercenary Fees
 ## 840 Camera
 
 - Cinematic Conversation Camera
@@ -1289,6 +1330,10 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Suspicious City Guards
 - Follower Death and Injury Chance - Followers Can Die
 - Immersive Rejections for Interesting NPCs (3DNPC)
+- Dragons Fall Down - Immersive Airborne Death
+  - Comments: `DISTR.ini replaced by Essential Dragons Exclusion. Recheck after updates.`
+- Dragons Fall Down - Essential Dragons Exclusion
+  - Comments: `Excludes Vahlokmir and Odahviing from Dragons Fall Down. Must overwrite its DISTR.ini.`
 
 </details>
 
@@ -1306,6 +1351,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <summary><strong>Jobs and Work</strong></summary>
 
 - Andrealletius' Jobs Overhaul (AJO)
+- Simple Farming Overhaul
 
 </details>
 
@@ -1338,6 +1384,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - Simple Hunting Overhaul
   - Comments: `Minor cell conflict with Lighting template, Use ICC - Simple Hunting Overhaul IED Preset`
+- Simple Hunting Overhaul - Wolves of Cyrodiil - Patch
 - U Can't Touch Fish - Chance Edition
 - U Can't Touch Fish - Immersive Interactions
 
@@ -1452,6 +1499,9 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - SunHelm - Eating Animations patch - Waterskins and Water Bottles (ESL)
 - Stress and Fear - A Dynamic Sanity System
 - Wet and Cold SE
+- Diseased Remastered and Extended SSE - Diseases System Overhaul
+- Diseased Remastered and Extended SSE - Diseases System Overhaul - Script Fixes
+- Diseased Remastered and Extended SSE - Diseases System Overhaul - Hoskopes Hardcore - Patch
 
 </details>
 
@@ -1526,6 +1576,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Look Around - Searching Animations For NPCs
 - Arm Movement Animations (OAR)
 - Lively cart driver animation replacer
+- Smooth Sneak Transitions - Adaptive Crouch Animation
 
 <details>
 <summary><strong>IED</strong></summary>
@@ -1589,7 +1640,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - SIGMA - Dagger animations - High
 - SIGMA - Shield animations
 - SIGMA - Sword animations - Medium
-- SIGMA - Archery animations
+- 1st Person Animations - Bow-Archery
 - SIGMA - Waraxe animations - Low
 - Weapon Switch Animations Complete
 - Immersive Equipping Animations
@@ -1657,6 +1708,8 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 
 - Draugr One-handed Attack Animation
 - Draugr Greatsword Animation
+- DCA - Dragon Combat Animations
+- Dragon Random Stagger Animation
 
 </details>
 
@@ -1702,7 +1755,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Interesting NPCs (3DNPC) Script Fixes
 - Interesting NPCs (3DNPC) - Patch Collection
 - Interesting NPCs - Quest Requirement Tweaks
-- Interesting NPCs - More Immersive Edition and Bug Fix
+- Interesting NPCs - More Immersive Edition and Bug Fix 1.4
 - Interesting Follower Requirements for Interesting NPCs
 
 ## 885 NPC Appearance Overhauls
@@ -1726,6 +1779,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Heart of the Reach
 - Quests Are In Skyrim
 - Arvels Folly
+- The Last Bite - Fishing Quest Mod
 ## 900 Weather
 
 - NAT.ENB III - Natural and Atmospheric Tamriel
@@ -1838,6 +1892,7 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 <summary><strong>DynDOLOD Overrides</strong></summary>
 
 - Rudy HQ - More dramatic Red Mountain Volcano Plume
+- Gleaming Glaciers - LOD
 
 </details>
 
@@ -1916,8 +1971,3 @@ The live Mod Organizer 2 installation is authoritative. `state/modlist.txt` is t
 - Bash Proof Power Attacks
 - Beneath The Bleak Falls Tower
 - Tides Of Tamriel
-
-## 999 Under Review
-
-- Faster Lighting
-

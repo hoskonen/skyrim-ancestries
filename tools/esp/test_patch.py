@@ -2,7 +2,7 @@
 
     python tools/esp/test_patch.py
 
-Needs the active profile to contain 3DNPC.esp, Rervun - Build Your Starter House.esp and
+Needs the active profile to contain 3DNPC.esp, mihailwolvesofcyrodiil.esp, Rervun - Build Your Starter House.esp and
 LHBH - Equestrian patch.esp. Builds go to F:\\ClaudeTemp\\esp-index\\test_patch.
 """
 import os
@@ -127,6 +127,12 @@ try:
     ok(False, "E: saving into the mods folder refused")
 except PatchError:
     ok(True, "E: saving into the mods folder refused")
+
+# 5. MODL is a FormID on ARMA/ARMO (extra races, armor addons), not a model path: it follows the master list.
+p = Patch("Test F.esp", ix=ix)
+p.new("FLST", "TestF", [("LNAM", b"\0" * 4, {0: "DLC1ReflexesCount"})])
+r = p.copy("mihailwolvesofcyrodiil.esp:000802")
+ok(r.fid("MODL") is not None and ix.winner(r.fid("MODL"))["type"] == "ARMA", "F: ARMO MODL is read as a FormID")
 
 print(f"\n{'all passed' if not failed else f'{failed} FAILED'}")
 sys.exit(1 if failed else 0)

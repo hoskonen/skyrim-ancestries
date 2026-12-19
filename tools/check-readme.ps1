@@ -42,7 +42,7 @@ function Get-NoteParagraphs {
     }
     $text = $text -replace '\\n', "`n" -replace '\\"', '"'
     $result = @()
-    $found = [regex]::Matches($text, '<(?:p|pre)\b[^>]*>(.*?)</(?:p|pre)>',
+    $found = [regex]::Matches($text, '<(?:p|pre|li)\b[^>]*>(.*?)</(?:p|pre|li)>',
         [System.Text.RegularExpressions.RegexOptions]::IgnoreCase -bor
         [System.Text.RegularExpressions.RegexOptions]::Singleline)
     foreach ($match in $found) {

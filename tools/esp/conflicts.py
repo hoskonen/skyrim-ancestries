@@ -11,7 +11,8 @@ and then whether its value reaches the game, or a later plugin overrides it:
 Copies that change nothing are ITM (parent CELL/WRLD/DIAL that only carry children are not counted).
 
 The plugin can be active or just a file (a mod not enabled yet). A file is placed at the end of the load
-order unless after= names the plugin it should load after.
+order unless after= names the plugin it should load after. A file with the name of an active plugin but
+another path (a new version installed in a second mod folder) takes the active copy's place instead.
 """
 import collections
 import os
@@ -38,14 +39,23 @@ def _eq(ix, sig, a, pa, b, pb):
 
 def analyse(ix, plugin, after=None):
     """plugin: active plugin name or a path to a plugin file."""
-    if os.path.isfile(plugin) and ix.plugins.get(os.path.basename(plugin).lower()) is None:
+    active = ix.plugins.get(os.path.basename(plugin).lower())
+    # a file that isn't the active copy: a mod not enabled yet, or a new version of an active plugin
+    # (same file name, other folder), which then takes the active copy's place unless after= is given
+    is_file = os.path.isfile(plugin) and (
+        active is None or os.path.normcase(os.path.abspath(plugin)) != os.path.normcase(os.path.abspath(active.path)))
+    if is_file:
         hdr = espfile.Header(plugin)
         missing = [m for m in hdr.masters if m.lower() not in ix.plugins]
         if missing:
             raise ValueError(f"masters not active: {', '.join(missing)}")
-        pos = ix.plugin(after).pos + 0.5 if after else len(ix.order) + 0.5
+        if after:
+            pos, where = ix.plugin(after).pos + 0.5, f"not active; placed after {after}"
+        elif active:
+            pos, where = active.pos, f"replaces the active copy at position {active.pos} ({active.path})"
+        else:
+            pos, where = len(ix.order) + 0.5, "not active; placed at the end of the load order"
         me = FilePlugin(plugin, hdr, pos)
-        where = f"not active; placed after {after}" if after else "not active; placed at the end of the load order"
         items = [(t, fid, flags, off, groups) for t, fid, flags, off, groups in espfile.walk(plugin)]
 
         def body(off):

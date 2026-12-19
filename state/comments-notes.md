@@ -132,6 +132,14 @@
 
 - Comments: "Mead Barrel swap is disabled, since Interior Diversity does mead barrel swaps"
 
+## Diseased Remastered and Extended SSE - Diseases System Overhaul - Hoskopes Hardcore - Patch
+
+- Comments: [PATCH]
+
+## Diseased Remastered and Extended SSE - Diseases System Overhaul - Script Fixes
+
+- Comments: [PATCH]
+
 ## Poisonous Bear Traps - Improved Traps - Patch
 
 - Comments: [PATCH]
@@ -151,6 +159,14 @@
 ## Simple Hunting Overhaul
 
 - Comments: "Minor cell conflict with Lighting template, Use ICC - Simple Hunting Overhaul IED Preset"
+
+## Dragons Fall Down - Essential Dragons Exclusion
+
+- Comments: Excludes Vahlokmir and Odahviing from Dragons Fall Down. Must overwrite its DISTR.ini.
+
+## Dragons Fall Down - Immersive Airborne Death
+
+- Comments: DISTR.ini replaced by Essential Dragons Exclusion. Recheck after updates.
 
 ## Imperial Thalmor Stormcloak Patrols Fixes [FOMOD]
 
@@ -322,9 +338,33 @@
 
 - Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">-Rorikstead Wagons</p></body></html>"
 
+## Centurions Say Stop
+
+- Notes: "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><meta charset=\"utf-8\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\nhr { height: 1px; border-width: 0; }\nli.unchecked::marker { content: \"\\2610\"; }\nli.checked::marker { content: \"\\2612\"; }\n</style></head><body style=\" font-family:'Segoe UI'; font-size:9pt; font-weight:400; font-style:normal;\">\n<ol style=\"margin-top: 0px; margin-bottom: 0px; margin-left: 0px; margin-right: 0px; -qt-list-indent: 1;\">\n<li style=\" font-family:'-apple-system','BlinkMacSystemFont','Segoe UI','Roboto','sans-serif';\" style=\" margin-top:12px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">The Avanchnzel boss centurion (Skyrim.esm <span style=\" font-family:'Dank Mono','Consolas','Courier New','monospace','monospace';\">00044636</span>) doesn't carry USSEP's Location Reference (XLRL = AvanchnzelLocation <span style=\" font-family:'Dank Mono','Consolas','Courier New','monospace','monospace';\">00018EE5</span>), so the boss loses its location link. Forwarding that one field would fix it.</li>\n<li style=\" font-family:'-apple-system','BlinkMacSystemFont','Segoe UI','Roboto','sans-serif';\" style=\" margin-top:0px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\">In <span style=\" font-family:'Dank Mono','Consolas','Courier New','monospace','monospace';\">CenturionHadEnoughScript</span>, the centurion is turned into the statue 5 seconds after OnCellAttach. If the ambush fires within those 5 seconds (OnActivate runs while doOnce is still False), the centurion wakes up normally, and then OnUpdate disables it and swaps the statue back in mid-fight. Checking whether it's already awake in OnUpdate (for example <span style=\" font-family:'Dank Mono','Consolas','Courier New','monospace','monospace';\">IsInCombat()</span> or a flag set in OnActivate) would prevent that.</li></ol></body></html>"
+
 ## TS - Silver Hand Lore Overhaul
 
 - Comments: Has Lawbringer Patch
+
+## Navigator - 3DNPC More Immersive Edition - Patch
+
+- Comments: [PATCH]
+
+## Navigator - Landscape and Water Fixes - Patch
+
+- Comments: [PATCH]
+
+## Diseased Remastered - ARBR - Patch
+
+- Comments: [PATCH]
+
+## Diseased Remastered - Apothecary - Patch
+
+- Comments: [PATCH]
+
+## Diseased Remastered - The Restless Dead - Patch
+
+- Comments: [PATCH]
 
 ## Wounds - Apothecary - Patch
 

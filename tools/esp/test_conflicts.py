@@ -49,6 +49,16 @@ if os.path.exists(patch):
        "inactive file: 3 own-change refs (run test_patch.py first)")
 else:
     print("SKIP inactive file (run test_patch.py first)")
+# A new version of an active plugin, in another folder: it takes the active copy's place.
+copy_dir = os.path.join(config.INDEX_DIR, "test_conflicts")
+os.makedirs(copy_dir, exist_ok=True)
+copy = os.path.join(copy_dir, RERVUN)
+with open(ix.plugin(RERVUN).path, "rb") as src, open(copy, "wb") as dst:
+    dst.write(src.read())
+a, b = conflicts.analyse(ix, RERVUN), conflicts.analyse(ix, copy)
+ok(b["where"].startswith("replaces the active copy") and a["counts"] == b["counts"] and a["sharing"] == b["sharing"],
+   "copy of an active plugin in another folder: same result as the active copy")
+
 try:
     conflicts.analyse(ix, RERVUN, after="Skyrim.esm")
     ok(False, "after= refused for an active plugin")

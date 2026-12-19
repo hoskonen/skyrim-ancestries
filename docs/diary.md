@@ -257,3 +257,45 @@
 - Tools:
   - added the Debug profile to `tools/sync-profile.ps1` (`profile-rules/Debug.txt`: everything off except the base set, with test mods and their masters enabled by `-Test`);
   - added `tools/toggle-outputs.ps1` with VS Code tasks to turn the generated outputs off before running patchers and on again to play.
+
+# 2026-12-18 - 965 listed mods
+
+- Diseases: added Diseased Remastered and Extended SSE - Diseases System Overhaul with its own Script Fixes and Hoskopes Hardcore patches (Survival), and three separate compatibility patches so each can be removed with its mod: The Restless Dead, Apothecary and ARBR (Custom Patches).
+- Navmesh: added Navigator - Navmesh Fixes, with two own patches that reconnect doors to its new navmesh:
+  - Landscape and Water Fixes: Ratway Vaults, Yngol Barrow and Palace of the Kings doors;
+  - 3DNPC More Immersive Edition: a trapdoor.
+- Papyrus: switched to Open Papyrus. Papyrus Tweaks NG and GC Bug Fix are removed, since it replaces them.
+- Interesting NPCs - More Immersive Edition and Bug Fix updated to 1.4.
+- Added:
+  - The Last Bite - Fishing Quest Mod;
+  - Simple Farming Overhaul, and Simplicity of Seeding - Better Hearthfires and Farming CC - Planter Scripts;
+  - Centurions Say Stop;
+  - Gleaming Glaciers - High Quality Glacier Meshes Textures and LOD and its Desaturated Textures; its LOD files are kept as a separate mod in DynDOLOD Overrides;
+  - Smooth Sneak Transitions - Adaptive Crouch Animation;
+  - Responsive Foliage.
+- Disabled Faster Lighting (was under review).
+- Generated outputs: rebuilt the Bashed Patch. Synthesis is older than The Last Bite and the Bashed Patch, so it has to be run again, then TexGen and DynDOLOD.
+- Documentation and tools:
+  - added `docs/testing.md`, the list of in-game tests still to do, with a "To Be Tested" block at the top of the README and a `testing` skill to maintain it;
+  - `sync-mo2.ps1` and `check-readme.ps1` now also read MO2 notes written as lists;
+  - `tools/esp/patch.py` supports race and container records.
+- Tested in game (Debug profile): Hoskopes Hardcore's Sanguinare near-death rule works. One try ended in death at stage 0, another in vampirism at stage 4.
+
+# 2026-12-19 - 967 listed mods
+
+- Dragons: added Dragons Fall Down - Immersive Airborne Death, DCA - Dragon Combat Animations and Dragon Random Stagger Animation. An own replacement of the Dragons Fall Down distribution file leaves out Vahlokmir and Odahviing, who are essential but not marked unique.
+- Hunting: added the own Simple Hunting Overhaul - Wolves of Cyrodiil - Patch. Notes on skinning and carrying modded animals, and the idea of a carcass mesh for each wolf variant, are in `docs/hunting-modded-animals.md`.
+- Added:
+  - Forsworn Skinchangers;
+  - Dynamic Mercenary Fees;
+  - Tamriel Illuminated;
+  - 1st Person Animations - Bow-Archery.
+- Removed:
+  - Dismembering Framework with its three asset packs, because every armor and creature needs its own limb meshes. Next-Gen Decapitations stays;
+  - Clean Loading Transitions, which hid the loading screen art.
+- Disabled Skyrim Reversed-Z and SIGMA - Archery animations.
+- Tools:
+  - `tools/mods/` backs up a mod before its files are edited, and edits MO2 comments and URLs;
+  - `tools/fps/` looks at what SKSE plugins cost in FPS;
+  - `tools/esp/patch.py` supports armor and armor addon records.
+- Tested in game: a Cyrodiil wolf shows its skinned body and is carried as the normal wolf carcass. Dropping it and the meat rule are still open.
